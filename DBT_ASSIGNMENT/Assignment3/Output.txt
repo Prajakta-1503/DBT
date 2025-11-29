@@ -1,0 +1,779 @@
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use prajaktadb;
+Database changed
+mysql> select count(*) as 'Total emp' from emp;
++-----------+
+| Total emp |
++-----------+
+|        30 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select max(sal), min(sal) from emp;
++----------+----------+
+| max(sal) | min(sal) |
++----------+----------+
+|     5000 |      800 |
++----------+----------+
+1 row in set (0.00 sec)
+
+mysql> select count(ename) from emp where sal>3000;
++--------------+
+| count(ename) |
++--------------+
+|            4 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select deptno,count(deptno) from emp group by deptno;
++--------+---------------+
+| deptno | count(deptno) |
++--------+---------------+
+|     10 |             5 |
+|     20 |             8 |
+|     30 |            12 |
+|     50 |             3 |
+|     60 |             2 |
++--------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where sal = (select max(sal) from emp) or sal = (select min(sal) from emp);
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+| EMPNO | ENAME | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD       | PHONE      | isActive |
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+|  7369 | SMITH | M      | CLERK          | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE    | a12recmpm | 7032300023 |        0 |
+|  7839 | KING  | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm    | 7132300081 |        1 |
+|  7840 | FRED  | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm | NULL       |        1 |
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select job ,sum(sal) from emp group by job;
++---------------------+----------+
+| job                 | sum(sal) |
++---------------------+----------+
+| Compliance officers |     5250 |
+| Public Relation     |     3500 |
+| CLERK               |    11000 |
+| SALESMAN            |     9525 |
+| MANAGER             |    13675 |
+| ANALYST             |     7750 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     6000 |
+| Network             |     2000 |
++---------------------+----------+
+9 rows in set (0.00 sec)
+
+mysql> select deptno , max(sal) from emp group by deptno;
++--------+----------+
+| deptno | max(sal) |
++--------+----------+
+|     10 |     5000 |
+|     20 |     5000 |
+|     30 |     4150 |
+|     50 |     1750 |
+|     60 |     2000 |
++--------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select job , avg(sal) from emp group by job;
++---------------------+-----------+
+| job                 | avg(sal)  |
++---------------------+-----------+
+| Compliance officers | 1750.0000 |
+| Public Relation     | 1750.0000 |
+| CLERK               | 1571.4286 |
+| SALESMAN            | 1587.5000 |
+| MANAGER             | 2735.0000 |
+| ANALYST             | 2583.3333 |
+| PRESIDENT           | 5000.0000 |
+| vice PRESIDENT      | 3000.0000 |
+| Network             | 2000.0000 |
++---------------------+-----------+
+9 rows in set (0.00 sec)
+
+mysql> select count(ename) from emp where deptno=20;
++--------------+
+| count(ename) |
++--------------+
+|            8 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select deptno, job,count(*) from emp where deptno=10 and job='manager';
++--------+---------+----------+
+| deptno | job     | count(*) |
++--------+---------+----------+
+|     10 | MANAGER |        1 |
++--------+---------+----------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from emp where deptno=20 and comm is null;
++----------+
+| count(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select ename from emp e join dept d on e.deptno= d.deptno where d.dname = 'accounting' and e.sal = (select max(sal) from emp e1 join dept d1 on e1.deptno=d1.deptno where d1.dname = 'accounting')
+    -> ;
++-------+
+| ename |
++-------+
+| KING  |
++-------+
+1 row in set (0.00 sec)
+
+mysql> select ename,sal from emp where sal < (select avg(sal) from emp where job='manager');
++----------+------+
+| ename    | sal  |
++----------+------+
+| GITA     | 1750 |
+| VRUSHALI | 1750 |
+| SHARMIN  | 1750 |
+| BANDISH  | 1750 |
+| SMITH    |  800 |
+| THOMAS   | 1750 |
+| ALLEN    | 1600 |
+| WARD     | 1250 |
+| MARTIN   | 1250 |
+| CLARK    | 2450 |
+| TURNER   | 1500 |
+| ADAMS    | 1100 |
+| Ruhan    | 2000 |
+| Neel     | 1000 |
+| JAMES    |  950 |
+| GRASS    | 2575 |
+| MILLER   | 1300 |
+| AARUSH   | 1350 |
+| ALEX     | 1250 |
+| NATASHA  | 1750 |
+| SANGITA  | 1750 |
+| SUPRIYA  | 1750 |
++----------+------+
+22 rows in set (0.00 sec)
+
+mysql> select deptno,job, avg(sal) as 'Average sal' from emp group by deptno,job order by deptno, 'Average sal' desc;
++--------+---------------------+-------------+
+| deptno | job                 | Average sal |
++--------+---------------------+-------------+
+|     10 | CLERK               |   2133.3333 |
+|     10 | MANAGER             |   2450.0000 |
+|     10 | PRESIDENT           |   5000.0000 |
+|     20 | ANALYST             |   3000.0000 |
+|     20 | CLERK               |    950.0000 |
+|     20 | MANAGER             |   2975.0000 |
+|     20 | Public Relation     |   1750.0000 |
+|     20 | vice PRESIDENT      |   5000.0000 |
+|     30 | CLERK               |   1350.0000 |
+|     30 | Compliance officers |   1750.0000 |
+|     30 | MANAGER             |   2750.0000 |
+|     30 | SALESMAN            |   1587.5000 |
+|     50 | ANALYST             |   1750.0000 |
+|     50 | Compliance officers |   1750.0000 |
+|     60 | Network             |   2000.0000 |
+|     60 | vice PRESIDENT      |   1000.0000 |
++--------+---------------------+-------------+
+16 rows in set (0.00 sec)
+
+mysql> select count(sal), count(comm) from emp where deptno = 30;
++------------+-------------+
+| count(sal) | count(comm) |
++------------+-------------+
+|         12 |           7 |
++------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(sal), min(sal), min(sal) from emp where job in('clerk','manager') group by job;
++-----------+----------+----------+
+| avg(sal)  | min(sal) | min(sal) |
++-----------+----------+----------+
+| 1571.4286 |      800 |      800 |
+| 2735.0000 |     1250 |     1250 |
++-----------+----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select deptno from emp where job='clerk' group by deptno having count(*)>1;
++--------+
+| deptno |
++--------+
+|     10 |
+|     20 |
+|     30 |
++--------+
+3 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> select ename, hiredate from emp where monthname(hiredate)='december';
++-------+------------+
+| ename | hiredate   |
++-------+------------+
+| SMITH | 1980-12-17 |
+| AARAV | 1981-12-31 |
+| SCOTT | 1982-12-09 |
+| JAMES | 1981-12-03 |
+| FORD  | 1981-12-03 |
++-------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select ename, hiredate from emp where year(hiredate)=1980;
++--------+------------+
+| ename  | hiredate   |
++--------+------------+
+| SMITH  | 1980-12-17 |
+| GRASS  | 1980-02-14 |
+| AARUSH | 1980-02-14 |
++--------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select concat(ucase(left(ename, 1)), lcase(substring(ename, 2)), '-' , ucase(left(job,1)), lcase(substring(job,2))) as emp_details from emp;
++------------------------------+
+| emp_details                  |
++------------------------------+
+| Gita-Compliance officers     |
+| Vrushali-Compliance officers |
+| Sharmin-Public relation      |
+| Bandish-Public relation      |
+| Smith-Clerk                  |
+| Aarav-Clerk                  |
+| Thomas-Clerk                 |
+| Allen-Salesman               |
+| Ward-Salesman                |
+| Jones-Manager                |
+| Martin-Salesman              |
+| Blake-Manager                |
+| Clark-Manager                |
+| Scott-Analyst                |
+| King-President               |
+| Fred-Vice president          |
+| Turner-Salesman              |
+| Adams-Clerk                  |
+| Ruhan-Network                |
+| Neel-Vice president          |
+| James-Clerk                  |
+| Ford-Analyst                 |
+| Hoffman-Manager              |
+| Grass-Salesman               |
+| Miller-Clerk                 |
+| Aarush-Salesman              |
+| Alex-Manager                 |
+| Natasha-Clerk                |
+| Sangita-Compliance officers  |
+| Supriya-Analyst              |
++------------------------------+
+30 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> select empno, ename, date_format(hiredate, '%d/%m/%y') from emp where deptno = 20;
++-------+---------+-----------------------------------+
+| empno | ename   | date_format(hiredate, '%d/%m/%y') |
++-------+---------+-----------------------------------+
+|  6473 | SHARMIN | 19/07/81                          |
+|  6781 | BANDISH | 19/07/81                          |
+|  7369 | SMITH   | 17/12/80                          |
+|  7566 | JONES   | 02/04/81                          |
+|  7788 | SCOTT   | 09/12/82                          |
+|  7840 | FRED    | 09/08/83                          |
+|  7876 | ADAMS   | 12/01/83                          |
+|  7902 | FORD    | 03/12/81                          |
++-------+---------+-----------------------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT TIMESTAMPDIFF(MONTH, hiredate, CURDATE()) FROM emp WHERE job='PRESIDENT';
++-------------------------------------------+
+| TIMESTAMPDIFF(MONTH, hiredate, CURDATE()) |
++-------------------------------------------+
+|                                       528 |
++-------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename, DAYNAME(hiredate) FROM emp WHERE ename='SMITH';
++-------+-------------------+
+| ename | DAYNAME(hiredate) |
++-------+-------------------+
+| SMITH | Wednesday         |
++-------+-------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename, TIME(hiredate) FROM emp WHERE ename='ADAMS';
++-------+----------------+
+| ename | TIME(hiredate) |
++-------+----------------+
+| ADAMS | 00:00:00       |
++-------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename, DAY(hiredate) FROM emp WHERE ename='KING';
++-------+---------------+
+| ename | DAY(hiredate) |
++-------+---------------+
+| KING  |            17 |
++-------+---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename, MONTHNAME(hiredate) FROM emp WHERE ename='MARTIN';
++--------+---------------------+
+| ename  | MONTHNAME(hiredate) |
++--------+---------------------+
+| MARTIN | September           |
++--------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT empno, ename, QUARTER(hiredate) FROM emp;
++-------+----------+-------------------+
+| empno | ename    | QUARTER(hiredate) |
++-------+----------+-------------------+
+|  6001 | GITA     |                 3 |
+|  6129 | VRUSHALI |                 3 |
+|  6473 | SHARMIN  |                 3 |
+|  6781 | BANDISH  |                 3 |
+|  7369 | SMITH    |                 4 |
+|  7415 | AARAV    |                 4 |
+|  7421 | THOMAS   |                 3 |
+|  7499 | ALLEN    |                 1 |
+|  7521 | WARD     |                 1 |
+|  7566 | JONES    |                 2 |
+|  7654 | MARTIN   |                 3 |
+|  7698 | BLAKE    |                 2 |
+|  7782 | CLARK    |                 2 |
+|  7788 | SCOTT    |                 4 |
+|  7839 | KING     |                 4 |
+|  7840 | FRED     |                 3 |
+|  7844 | TURNER   |                 3 |
+|  7876 | ADAMS    |                 1 |
+|  7888 | Ruhan    |                 3 |
+|  7889 | Neel     |                 3 |
+|  7900 | JAMES    |                 4 |
+|  7902 | FORD     |                 4 |
+|  7919 | HOFFMAN  |                 1 |
+|  7920 | GRASS    |                 1 |
+|  7934 | MILLER   |                 1 |
+|  7945 | AARUSH   |                 1 |
+|  7949 | ALEX     |                 1 |
+|  8433 | NATASHA  |                 3 |
+|  9400 | SANGITA  |                 3 |
+|  9473 | SUPRIYA  |                 3 |
++-------+----------+-------------------+
+30 rows in set (0.00 sec)
+
+mysql> SELECT ename, DATE_FORMAT(hiredate,'The %D of %M %Y') FROM emp WHERE job='ANALYST';
++---------+-----------------------------------------+
+| ename   | DATE_FORMAT(hiredate,'The %D of %M %Y') |
++---------+-----------------------------------------+
+| SCOTT   | The 9th of December 1982                |
+| FORD    | The 3rd of December 1981                |
+| SUPRIYA | The 19th of July 1981                   |
++---------+-----------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT ename, job, CASE job WHEN 'CLERK' THEN 'A' WHEN 'MANAGER' THEN 'B' WHEN 'PRESIDENT' THEN 'C' ELSE 'D' END AS job_class FROM emp;
++----------+---------------------+-----------+
+| ename    | job                 | job_class |
++----------+---------------------+-----------+
+| GITA     | Compliance officers | D         |
+| VRUSHALI | Compliance officers | D         |
+| SHARMIN  | Public Relation     | D         |
+| BANDISH  | Public Relation     | D         |
+| SMITH    | CLERK               | A         |
+| AARAV    | CLERK               | A         |
+| THOMAS   | CLERK               | A         |
+| ALLEN    | SALESMAN            | D         |
+| WARD     | SALESMAN            | D         |
+| JONES    | MANAGER             | B         |
+| MARTIN   | SALESMAN            | D         |
+| BLAKE    | MANAGER             | B         |
+| CLARK    | MANAGER             | B         |
+| SCOTT    | ANALYST             | D         |
+| KING     | PRESIDENT           | C         |
+| FRED     | vice PRESIDENT      | D         |
+| TURNER   | SALESMAN            | D         |
+| ADAMS    | CLERK               | A         |
+| Ruhan    | Network             | D         |
+| Neel     | vice PRESIDENT      | D         |
+| JAMES    | CLERK               | A         |
+| FORD     | ANALYST             | D         |
+| HOFFMAN  | MANAGER             | B         |
+| GRASS    | SALESMAN            | D         |
+| MILLER   | CLERK               | A         |
+| AARUSH   | SALESMAN            | D         |
+| ALEX     | MANAGER             | B         |
+| NATASHA  | CLERK               | A         |
+| SANGITA  | Compliance officers | D         |
+| SUPRIYA  | ANALYST             | D         |
++----------+---------------------+-----------+
+30 rows in set (0.00 sec)
+
+mysql> SELECT MAX(LENGTH(ename)) FROM emp;
++--------------------+
+| MAX(LENGTH(ename)) |
++--------------------+
+|                  8 |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename, CONCAT(TIMESTAMPDIFF(YEAR,hiredate,CURDATE()),' years ', MOD(TIMESTAMPDIFF(MONTH,hiredate,CURDATE()),12),' months') FROM emp;
++----------+---------------------------------------------------------------------------------------------------------------------+
+| ename    | CONCAT(TIMESTAMPDIFF(YEAR,hiredate,CURDATE()),' years ', MOD(TIMESTAMPDIFF(MONTH,hiredate,CURDATE()),12),' months') |
++----------+---------------------------------------------------------------------------------------------------------------------+
+| GITA     | 44 years 4 months                                                                                                   |
+| VRUSHALI | 44 years 4 months                                                                                                   |
+| SHARMIN  | 44 years 4 months                                                                                                   |
+| BANDISH  | 44 years 4 months                                                                                                   |
+| SMITH    | 44 years 11 months                                                                                                  |
+| AARAV    | 43 years 10 months                                                                                                  |
+| THOMAS   | 44 years 4 months                                                                                                   |
+| ALLEN    | 44 years 9 months                                                                                                   |
+| WARD     | 44 years 9 months                                                                                                   |
+| JONES    | 44 years 7 months                                                                                                   |
+| MARTIN   | 44 years 2 months                                                                                                   |
+| BLAKE    | 44 years 6 months                                                                                                   |
+| CLARK    | 44 years 5 months                                                                                                   |
+| SCOTT    | 42 years 11 months                                                                                                  |
+| KING     | 44 years 0 months                                                                                                   |
+| FRED     | 42 years 3 months                                                                                                   |
+| TURNER   | 44 years 2 months                                                                                                   |
+| ADAMS    | 42 years 10 months                                                                                                  |
+| Ruhan    | 42 years 3 months                                                                                                   |
+| Neel     | 42 years 3 months                                                                                                   |
+| JAMES    | 43 years 11 months                                                                                                  |
+| FORD     | 43 years 11 months                                                                                                  |
+| HOFFMAN  | 43 years 8 months                                                                                                   |
+| GRASS    | 45 years 9 months                                                                                                   |
+| MILLER   | 43 years 10 months                                                                                                  |
+| AARUSH   | 45 years 9 months                                                                                                   |
+| ALEX     | 43 years 10 months                                                                                                  |
+| NATASHA  | 44 years 4 months                                                                                                   |
+| SANGITA  | 44 years 4 months                                                                                                   |
+| SUPRIYA  | 44 years 4 months                                                                                                   |
++----------+---------------------------------------------------------------------------------------------------------------------+
+30 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM emp WHERE YEAR(hiredate)=1985;
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MONTHNAME(hiredate), COUNT(*) FROM emp WHERE YEAR(hiredate)=1985 GROUP BY MONTH(hiredate) ORDER BY MONTH(hiredate);
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'prajaktadb.emp.HIREDATE' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT MONTHNAME(hiredate), COUNT(*) FROM emp WHERE YEAR(hiredate)=1985 GROUP BY MONTH(hiredate) ORDER BY MONTH(hiredate);
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'prajaktadb.emp.HIREDATE' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT COUNT(*) FROM emp WHERE YEAR(hiredate)=1985 AND MONTHNAME(hiredate)='March';
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(amount) FROM sales;
++-------------+
+| SUM(amount) |
++-------------+
+|    95263.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT custid, MIN(amount), MAX(amount) FROM sales GROUP BY custid;
++--------+-------------+-------------+
+| custid | MIN(amount) | MAX(amount) |
++--------+-------------+-------------+
+|    100 |       50.00 |     2400.00 |
+|    101 |        8.40 |       58.00 |
+|    102 |     2300.50 |    16569.00 |
+|    103 |       24.00 |      450.00 |
+|    104 |       24.00 |     3000.00 |
+|    105 |      340.00 |    29000.00 |
+|    106 |        2.40 |      440.00 |
+|    107 |      180.00 |      280.00 |
+|    108 |      440.00 |     4800.00 |
++--------+-------------+-------------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT prodid, MIN(amount), MAX(amount), SUM(amount) FROM sales GROUP BY prodid;
++--------+-------------+-------------+-------------+
+| prodid | MIN(amount) | MAX(amount) | SUM(amount) |
++--------+-------------+-------------+-------------+
+| 102130 |       34.00 |     1703.40 |     2417.40 |
+| 100861 |       84.00 |     4500.00 |     8809.50 |
+| 100870 |        8.40 |     3306.00 |     5426.90 |
+| 100890 |       50.00 |    29000.00 |    29398.00 |
+| 100860 |       35.00 |    16569.00 |    22144.00 |
+| 200376 |        2.40 |     2400.00 |     3586.40 |
+| 100871 |      250.00 |     5600.00 |    10056.80 |
+| 101860 |       24.00 |     4800.00 |     7224.00 |
+| 101863 |     1500.00 |     2500.00 |     4000.00 |
+| 200380 |      400.00 |     1200.00 |     2200.00 |
++--------+-------------+-------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT deptno, AVG(sal) FROM emp GROUP BY deptno HAVING COUNT(*)>3;
++--------+-----------+
+| deptno | AVG(sal)  |
++--------+-----------+
+|     10 | 2770.0000 |
+|     20 | 2421.8750 |
+|     30 | 1852.0833 |
++--------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT custid, SUM(amount) FROM sales WHERE custid<>'TKB SPORT SHOP' GROUP BY custid HAVING COUNT(*)<=4;
++--------+-------------+
+| custid | SUM(amount) |
++--------+-------------+
+|    101 |      101.40 |
+|    102 |    27775.50 |
+|    106 |      700.40 |
+|    107 |      710.00 |
+|    108 |     6400.00 |
++--------+-------------+
+5 rows in set, 1 warning (0.01 sec)
+
+mysql> ^C
+mysql> SELECT MAX(sal), MIN(sal), SUM(sal), AVG(sal) FROM emp;
++----------+----------+----------+-----------+
+| MAX(sal) | MIN(sal) | SUM(sal) | AVG(sal)  |
++----------+----------+----------+-----------+
+|     5000 |      800 |    63700 | 2123.3333 |
++----------+----------+----------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT job, MAX(sal), MIN(sal), SUM(sal), AVG(sal) FROM emp GROUP BY job;
++---------------------+----------+----------+----------+-----------+
+| job                 | MAX(sal) | MIN(sal) | SUM(sal) | AVG(sal)  |
++---------------------+----------+----------+----------+-----------+
+| Compliance officers |     1750 |     1750 |     5250 | 1750.0000 |
+| Public Relation     |     1750 |     1750 |     3500 | 1750.0000 |
+| CLERK               |     3350 |      800 |    11000 | 1571.4286 |
+| SALESMAN            |     2575 |     1250 |     9525 | 1587.5000 |
+| MANAGER             |     4150 |     1250 |    13675 | 2735.0000 |
+| ANALYST             |     3000 |     1750 |     7750 | 2583.3333 |
+| PRESIDENT           |     5000 |     5000 |     5000 | 5000.0000 |
+| vice PRESIDENT      |     5000 |     1000 |     6000 | 3000.0000 |
+| Network             |     2000 |     2000 |     2000 | 2000.0000 |
++---------------------+----------+----------+----------+-----------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT ename FROM emp WHERE sal;
++----------+
+| ename    |
++----------+
+| GITA     |
+| VRUSHALI |
+| SHARMIN  |
+| BANDISH  |
+| SMITH    |
+| AARAV    |
+| THOMAS   |
+| ALLEN    |
+| WARD     |
+| JONES    |
+| MARTIN   |
+| BLAKE    |
+| CLARK    |
+| SCOTT    |
+| KING     |
+| FRED     |
+| TURNER   |
+| ADAMS    |
+| Ruhan    |
+| Neel     |
+| JAMES    |
+| FORD     |
+| HOFFMAN  |
+| GRASS    |
+| MILLER   |
+| AARUSH   |
+| ALEX     |
+| NATASHA  |
+| SANGITA  |
+| SUPRIYA  |
++----------+
+30 rows in set (0.00 sec)
+
+mysql> SELECT deptno, job, AVG(sal*12) FROM emp GROUP BY deptno, job;
++--------+---------------------+-------------+
+| deptno | job                 | AVG(sal*12) |
++--------+---------------------+-------------+
+|     30 | Compliance officers |  21000.0000 |
+|     50 | Compliance officers |  21000.0000 |
+|     20 | Public Relation     |  21000.0000 |
+|     20 | CLERK               |  11400.0000 |
+|     10 | CLERK               |  25600.0000 |
+|     30 | SALESMAN            |  19050.0000 |
+|     20 | MANAGER             |  35700.0000 |
+|     30 | MANAGER             |  33000.0000 |
+|     10 | MANAGER             |  29400.0000 |
+|     20 | ANALYST             |  36000.0000 |
+|     10 | PRESIDENT           |  60000.0000 |
+|     20 | vice PRESIDENT      |  60000.0000 |
+|     60 | Network             |  24000.0000 |
+|     60 | vice PRESIDENT      |  12000.0000 |
+|     30 | CLERK               |  16200.0000 |
+|     50 | ANALYST             |  21000.0000 |
++--------+---------------------+-------------+
+16 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(sal), COUNT(comm) FROM emp WHERE deptno=30;
++------------+-------------+
+| COUNT(sal) | COUNT(comm) |
++------------+-------------+
+|         12 |           7 |
++------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT job, AVG(sal), MIN(sal), MAX(sal) FROM emp WHERE job IN('CLERK','MANAGER') GROUP BY job;
++---------+-----------+----------+----------+
+| job     | AVG(sal)  | MIN(sal) | MAX(sal) |
++---------+-----------+----------+----------+
+| CLERK   | 1571.4286 |      800 |     3350 |
+| MANAGER | 2735.0000 |     1250 |     4150 |
++---------+-----------+----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT MAX(sal) FROM emp WHERE sal
+    -> ;
++----------+
+| MAX(sal) |
++----------+
+|     5000 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT empno, ename, deptno, sal FROM emp e WHERE sal=( SELECT MAX(sal) FROM emp WHERE deptno=e.deptno);
++-------+----------+--------+------+
+| empno | ename    | deptno | sal  |
++-------+----------+--------+------+
+|  6129 | VRUSHALI |     50 | 1750 |
+|  7839 | KING     |     10 | 5000 |
+|  7840 | FRED     |     20 | 5000 |
+|  7888 | Ruhan    |     60 | 2000 |
+|  7919 | HOFFMAN  |     30 | 4150 |
+|  9400 | SANGITA  |     50 | 1750 |
+|  9473 | SUPRIYA  |     50 | 1750 |
++-------+----------+--------+------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT repid FROM sales GROUP BY repid ORDER BY SUM(amount) DESC LIMIT 1;
++-------+
+| repid |
++-------+
+|  7844 |
++-------+
+1 row in set (0.00 sec)
+
+mysql> SELECT job, MAX(sal) FROM emp GROUP BY job;
++---------------------+----------+
+| job                 | MAX(sal) |
++---------------------+----------+
+| Compliance officers |     1750 |
+| Public Relation     |     1750 |
+| CLERK               |     3350 |
+| SALESMAN            |     2575 |
+| MANAGER             |     4150 |
+| ANALYST             |     3000 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     5000 |
+| Network             |     2000 |
++---------------------+----------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT empno, ename, deptno, hiredate FROM emp e WHERE hiredate=( SELECT MAX(hiredate) FROM emp WHERE deptno=e.deptno);
++-------+----------+--------+------------+
+| empno | ename    | deptno | hiredate   |
++-------+----------+--------+------------+
+|  6129 | VRUSHALI |     50 | 1981-07-19 |
+|  7840 | FRED     |     20 | 1983-08-09 |
+|  7888 | Ruhan    |     60 | 1983-08-09 |
+|  7889 | Neel     |     60 | 1983-08-09 |
+|  7919 | HOFFMAN  |     30 | 1982-03-24 |
+|  7934 | MILLER   |     10 | 1982-01-23 |
+|  9400 | SANGITA  |     50 | 1981-07-19 |
+|  9473 | SUPRIYA  |     50 | 1981-07-19 |
++-------+----------+--------+------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT YEAR(hiredate), COUNT(*) FROM emp GROUP BY YEAR(hiredate) ORDER BY COUNT(*) DESC LIMIT 1
+    -> ;
++----------------+----------+
+| YEAR(hiredate) | COUNT(*) |
++----------------+----------+
+|           1981 |       19 |
++----------------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ename FROM emp GROUP BY ename HAVING COUNT(*)=1;
++----------+
+| ename    |
++----------+
+| GITA     |
+| VRUSHALI |
+| SHARMIN  |
+| BANDISH  |
+| SMITH    |
+| AARAV    |
+| THOMAS   |
+| ALLEN    |
+| WARD     |
+| JONES    |
+| MARTIN   |
+| BLAKE    |
+| CLARK    |
+| SCOTT    |
+| KING     |
+| FRED     |
+| TURNER   |
+| ADAMS    |
+| Ruhan    |
+| Neel     |
+| JAMES    |
+| FORD     |
+| HOFFMAN  |
+| GRASS    |
+| MILLER   |
+| AARUSH   |
+| ALEX     |
+| NATASHA  |
+| SANGITA  |
+| SUPRIYA  |
++----------+
+30 rows in set (0.00 sec)
+
+mysql> SELECT d.*, COUNT(e.empno) FROM dept d LEFT JOIN emp e ON d.deptno=e.deptno GROUP BY d.deptno;
++--------+------------+----------+------------+------------+----------------+
+| DEPTNO | DNAME      | LOC      | PWD        | STARTEDON  | COUNT(e.empno) |
++--------+------------+----------+------------+------------+----------------+
+|     10 | ACCOUNTING | NEW YORK | r50mpm     | 24/03/1989 |              5 |
+|     20 | RESEARCH   | DALLAS   | a12recmpm  | 12/04/1989 |              8 |
+|     30 | SALES      | CHICAGO  | sales@2017 | 13/04/1989 |             12 |
+|     40 | OPERATIONS | BOSTON   | opr@123    | 12/07/1989 |              0 |
+|     50 | HR         | PUNE     | PUN@8877   | 22/12/1989 |              3 |
+|     60 | IT         | BARODA   | BRD@1122   | 02/10/1989 |              2 |
++--------+------------+----------+------------+------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT d.deptno, d.dname FROM dept d LEFT JOIN emp e ON d.deptno=e.deptno GROUP BY d.deptno, d.dname HAVING COUNT(e.empno)=0;
++--------+------------+
+| deptno | dname      |
++--------+------------+
+|     40 | OPERATIONS |
++--------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MONTHNAME(hiredate), COUNT(*) FROM emp GROUP BY MONTH(hiredate) ORDER BY MONTH(hiredate);
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'prajaktadb.emp.HIREDATE' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql>

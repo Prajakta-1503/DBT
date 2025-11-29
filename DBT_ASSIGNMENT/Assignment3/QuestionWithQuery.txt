@@ -1,0 +1,169 @@
+-- 1. total employees
+select count(*) as total_emp from emp;
+
+-- 2. max and min salary
+select max(sal) as max_salary, min(sal) as min_salary from emp;
+
+-- 3. employees with salary > 3000
+select count(ename) as emp_count from emp where sal > 3000;
+
+-- 4. department-wise employee count
+select deptno, count(*) as dept_emp_count from emp group by deptno;
+
+-- 5. employees with max and min salary
+select * from emp 
+where sal = (select max(sal) from emp) 
+   or sal = (select min(sal) from emp);
+
+-- 6. job-wise total salary
+select job, sum(sal) as total_salary from emp group by job;
+
+-- 7. department-wise max salary
+select deptno, max(sal) as max_salary from emp group by deptno;
+
+-- 8. job-wise average salary
+select job, avg(sal) as avg_salary from emp group by job;
+
+-- 9. employees in department 20
+select count(*) as dept20_emp_count from emp where deptno = 20;
+
+-- 10. managers in dept 10
+select count(*) as dept10_manager_count from emp where deptno=10 and job='manager';
+
+-- 11. employees in dept 20 with null comm
+select count(*) as dept20_null_comm from emp where deptno=20 and comm is null;
+
+-- 12. employees in accounts with max salary
+select e.ename from emp e 
+join dept d on e.deptno = d.deptno 
+where d.dname='accounting' 
+  and e.sal=(select max(e1.sal) from emp e1 join dept d1 on e1.deptno=d1.deptno where d1.dname='accounting');
+
+-- 13. employees with salary < avg salary of manager
+select ename, sal from emp where sal < (select avg(sal) from emp where job='manager');
+
+-- 14. avg annual salary per job per dept
+select deptno, job, avg(sal) as average_sal from emp group by deptno, job order by deptno, average_sal desc;
+
+-- 15. dept 30 salary & comm count
+select count(sal), count(comm) from emp where deptno=30;
+
+-- 16. avg, min, max salary of clerk or manager
+select job, avg(sal), min(sal), max(sal) from emp where job in('clerk','manager') group by job;
+
+-- 17. dept with >1 clerk
+select deptno from emp where job='clerk' group by deptno having count(*)>1;
+
+-- 18. employees hired in december
+select ename, hiredate from emp where monthname(hiredate)='december';
+
+-- 19. employees hired in 1980
+select ename, hiredate from emp where year(hiredate)=1980;
+
+-- 20. names & jobs with hyphen, capitalize first letter
+select concat(upper(left(ename,1)),lower(substring(ename,2)),'-',upper(left(job,1)),lower(substring(job,2))) as emp_details from emp;
+
+-- 21. emp details dept 20, hiredate dd/mm/yy
+select empno, ename, date_format(hiredate,'%d/%m/%y') from emp where deptno=20;
+
+-- 22. months president worked
+select timestampdiff(month, hiredate, curdate()) from emp where job='president';
+
+-- 23. day of week smith joined
+select ename, dayname(hiredate) from emp where ename='smith';
+
+-- 24. time of adams joined
+select ename, time(hiredate) from emp where ename='adams';
+
+-- 25. day of month king joined
+select ename, day(hiredate) from emp where ename='king';
+
+-- 26. month martin joined
+select ename, monthname(hiredate) from emp where ename='martin';
+
+-- 27. quarter employees joined
+select empno, ename, quarter(hiredate) from emp;
+
+-- 28. analyst hiredate formatted
+select ename, date_format(hiredate,'the %d of %m %Y') from emp where job='analyst';
+
+-- 29. job classification
+select ename, job, case job when 'clerk' then 'a' when 'manager' then 'b' when 'president' then 'c' else 'd' end as job_class from emp;
+
+-- 30. length of longest employee name
+select max(length(ename)) from emp;
+
+-- 31. length of service
+select ename, concat(timestampdiff(year,hiredate,curdate()),' years ', mod(timestampdiff(month,hiredate,curdate()),12),' months') from emp;
+
+-- 32. employees joined in 1985
+select count(*) from emp where year(hiredate)=1985;
+
+-- 33. employees joined each month in 1985
+select monthname(hiredate), count(*) from emp where year(hiredate)=1985 group by month(hiredate) order by month(hiredate);
+
+-- 34. employees joined in march 1985
+select count(*) from emp where year(hiredate)=1985 and monthname(hiredate)='march';
+
+-- 35. total sales amount
+select sum(amount) from sales;
+
+-- 36. customer-wise lowest and highest sales
+select custid, min(amount), max(amount) from sales group by custid;
+
+-- 37. product-wise lowest, highest, total sales
+select prodid, min(amount), max(amount), sum(amount) from sales group by prodid;
+
+-- 38. dept-wise avg salary with >3 employees
+select deptno, avg(sal) from emp group by deptno having count(*)>3;
+
+-- 39. customer-wise total sales excluding 'tkb sport shop' max 4 purchases
+select custid, sum(amount) from sales where custid<>'tkb sport shop' group by custid having count(*)<=4;
+
+-- 40. highest, lowest, sum, avg salary
+select max(sal), min(sal), sum(sal), avg(sal) from emp;
+
+-- 41. same for each job
+select job, max(sal), min(sal), sum(sal), avg(sal) from emp group by job;
+
+-- 42. employees with salary < avg salary dept 20
+select ename from emp where sal < (select avg(sal) from emp where deptno=20);
+
+-- 43. avg annual salary per job per dept
+select deptno, job, avg(sal*12) from emp group by deptno, job;
+
+-- 44. dept 30 salary & comm count
+select count(sal), count(comm) from emp where deptno=30;
+
+-- 45. avg, min, max salaries of clerk or manager
+select job, avg(sal), min(sal), max(sal) from emp where job in('clerk','manager') group by job;
+
+-- 46. 2nd highest salary
+select max(sal) from emp where sal < (select max(sal) from emp);
+
+-- 47. employees earning max salary in dept
+select empno, ename, deptno, sal from emp e where sal=(select max(sal) from emp where deptno=e.deptno);
+
+-- 48. salesman with max total sales
+select repid from sales group by repid order by sum(amount) desc limit 1;
+
+-- 49. highest salary per job
+select job, max(sal) from emp group by job;
+
+-- 50. most recently hired in each dept
+select empno, ename, deptno, hiredate from emp e where hiredate=(select max(hiredate) from emp where deptno=e.deptno);
+
+-- 51. year with most joins
+select year(hiredate), count(*) from emp group by year(hiredate) order by count(*) desc limit 1;
+
+-- 52. employee name occurs only once
+select ename from emp group by ename having count(*)=1;
+
+-- 53. dept details with no. of employees
+select d.*, count(e.empno) from dept d left join emp e on d.deptno=e.deptno group by d.deptno;
+
+-- 54. dept with no employees
+select d.deptno, d.dname from dept d left join emp e on d.deptno=e.deptno group by d.deptno, d.dname having count(e.empno)=0;
+
+-- 55. no. of employees joined every month
+select monthname(hiredate), count(*) from emp group by month(hiredate) order by month(hiredate);

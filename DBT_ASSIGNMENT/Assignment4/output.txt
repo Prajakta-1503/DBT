@@ -1,0 +1,1051 @@
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 20
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use prajaktadb;
+Database changed
+mysql> select * from emp;
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7415 | AARAV    | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7788 | SCOTT    | M      | ANALYST             | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7839 | KING     | M      | PRESIDENT           | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING         | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE   | a12recmpm  | NULL       |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD     | M      | ANALYST             | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL     | sales@2017 | NULL       |        1 |
+|  7920 | GRASS    | M      | SALESMAN            | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7945 | AARUSH   | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+30 rows in set (0.00 sec)
+
+mysql> select * from ord;
++-------+------------+----------+--------+------------+----------------+------------+------------+----------+
+| ORDID | ORDERDATE  | COMMPLAN | CUSTID | SHIPDATE   | actualShipDate | STATUSDATE | STATUS     | TOTAL    |
++-------+------------+----------+--------+------------+----------------+------------+------------+----------+
+|   601 | 1986-05-01 | A        |    106 | 1986-05-30 | 1986-06-02     | NULL       | In Process |     2.40 |
+|   602 | 1986-06-05 | B        |    102 | 1986-06-20 | NULL           | 1986-07-09 | On Hold    |    56.00 |
+|   603 | 1986-06-05 | NULL     |    102 | 1986-06-05 | 1986-06-07     | 1986-06-10 | Cancelled  |   224.00 |
+|   604 | 1986-06-15 | A        |    106 | 1986-05-30 | NULL           | 1986-07-04 | Resolved   |   698.00 |
+|   606 | 1986-07-14 | A        |    100 | 1986-07-30 | 1986-07-30     | NULL       | Shipped    |     3.40 |
+|   607 | 1986-07-18 | C        |    104 | 1986-07-18 | 1986-07-20     | NULL       | In Process |     5.60 |
+|   608 | 1986-07-25 | C        |    104 | 1986-07-25 | 1986-07-25     | NULL       | Shipped    |    35.20 |
+|   609 | 1986-08-01 | B        |    100 | 1986-08-15 | NULL           | 1986-08-19 | On Hold    |    97.50 |
+|   610 | 1987-01-07 | A        |    101 | 1987-01-08 | 1987-01-08     | NULL       | In Process |   101.40 |
+|   611 | 1987-01-11 | B        |    102 | 1987-01-11 | NULL           | NULL       | Shipped    |    45.00 |
+|   612 | 1987-01-15 | C        |    104 | 1987-01-20 | 1987-01-23     | 1987-01-21 | Cancelled  |  5860.00 |
+|   613 | 1987-02-01 | NULL     |    108 | 1987-02-01 | 1987-02-01     | NULL       | Shipped    |  6400.00 |
+|   614 | 1987-02-01 | NULL     |    102 | 1987-02-05 | 1987-02-06     | NULL       | In Process | 23940.00 |
+|   615 | 1987-02-01 | NULL     |    107 | 1987-02-06 | 1987-02-12     | NULL       | In Process |   710.00 |
+|   616 | 1987-02-03 | NULL     |    103 | 1987-02-10 | 1987-02-10     | 1987-02-10 | Resolved   |   764.00 |
+|   617 | 1987-02-05 | NULL     |    105 | 1987-03-03 | 1987-03-03     | NULL       | Shipped    | 46370.00 |
+|   618 | 1987-02-15 | A        |    102 | 1987-03-06 | NULL           | 1987-03-16 | On Hold    |  3510.50 |
+|   619 | 1987-02-22 | NULL     |    104 | 1987-02-04 | 1987-02-04     | NULL       | In Process |  1260.00 |
+|   620 | 1987-03-12 | NULL     |    100 | 1987-03-12 | NULL           | 1987-03-12 | Cancelled  |  4450.00 |
+|   621 | 1987-03-15 | A        |    100 | 1987-03-01 | 1987-01-06     | NULL       | Shipped    |   730.00 |
+|   622 | 1986-12-31 | a        |    105 | 1987-01-01 | NULL           | 1987-01-06 | Delivered  |  1125.00 |
+|   624 | 1987-01-06 | c        |    105 | 1987-01-06 | 1987-01-06     | 1987-01-09 | Delivered  |   189.00 |
+|   625 | 1987-01-09 | NULL     |    105 | 1987-01-10 | 1987-01-12     | 1987-01-16 | Delivered  |  1255.00 |
+|   626 | 1987-01-31 | NULL     |    107 | 1987-02-01 | NULL           | 1987-02-06 | shipped    |  1675.00 |
+|   627 | 1987-02-13 | NULL     |    100 | 1987-02-14 | 1987-02-17     | 1987-02-22 | Delivered  |   250.00 |
+|   628 | 1987-03-13 | A        |    100 | 1987-03-14 | 1987-03-19     | 1987-03-15 | Shipped    |   473.93 |
+|   629 | 1987-03-14 | A        |    100 | 1987-03-16 | 1987-03-16     | 1987-03-17 | Shipped    |   289.99 |
+|   630 | 1987-02-21 | D        |    104 | 1987-02-22 | 1987-02-23     | 1987-02-23 | Delivered  |   362.12 |
+|   631 | 1987-02-23 | F        |    104 | 1987-02-23 | NULL           | 1987-02-24 | Delivered  |   232.87 |
+|   632 | 1987-03-13 | A        |   NULL | 1987-03-14 | 1987-03-14     | 1987-03-15 | Shipped    |   473.93 |
+|   633 | 1987-03-14 | A        |   NULL | 1987-03-16 | 1987-03-20     | 1987-03-17 | Shipped    |   289.99 |
+|   634 | 1987-02-21 | D        |   NULL | 1987-02-22 | 1987-02-24     | 1987-02-23 | Delivered  |   362.12 |
+|   635 | 1987-02-23 | F        |   NULL | 1987-02-23 | 1987-02-23     | 1987-02-24 | Delivered  |   232.87 |
++-------+------------+----------+--------+------------+----------------+------------+------------+----------+
+33 rows in set (0.00 sec)
+
+mysql> select * from sales;
++-------+--------+----------------+--------+-------------------------+----------+
+| REPID | CUSTID | CUSTNAME       | PRODID | PRODNAME                | AMOUNT   |
++-------+--------+----------------+--------+-------------------------+----------+
+|  7844 |    100 | JOCKSPORTS     | 102130 | RH: "GUIDE TO TENNIS"   |  1703.40 |
+|  7844 |    100 | JOCKSPORTS     | 100861 | ACE TENNIS RACKET II    |   485.00 |
+|  7844 |    100 | JOCKSPORTS     | 100870 | ACE TENNIS BALLS-3 PACK |   292.50 |
+|  7844 |    100 | JOCKSPORTS     | 100890 | ACE TENNIS NET          |    50.00 |
+|  7844 |    100 | JOCKSPORTS     | 100860 | ACE TENNIS RACKET I     |   350.00 |
+|  7844 |    100 | JOCKSPORTS     | 200376 | SB ENERGY BAR-6 PACK    |  2400.00 |
+|  7521 |    101 | TKB SPORT SHOP | 100860 | ACE TENNIS RACKET I     |    35.00 |
+|  7521 |    101 | TKB SPORT SHOP | 100870 | ACE TENNIS BALLS-3 PACK |     8.40 |
+|  7521 |    101 | TKB SPORT SHOP | 100890 | ACE TENNIS NET          |    58.00 |
+|  7654 |    102 | VOLLYRITE      | 100870 | ACE TENNIS BALLS-3 PACK |  3306.00 |
+|  7654 |    102 | VOLLYRITE      | 100860 | ACE TENNIS RACKET I     | 16569.00 |
+|  7654 |    102 | VOLLYRITE      | 100861 | ACE TENNIS RACKET II    |  2300.50 |
+|  7654 |    102 | VOLLYRITE      | 100871 | ACE TENNIS BALLS-6 PACK |  5600.00 |
+|  7521 |    103 | JUST TENNIS    | 100861 | ACE TENNIS RACKET II    |   450.00 |
+|  7521 |    103 | JUST TENNIS    | 100870 | ACE TENNIS BALLS-3 PACK |   140.00 |
+|  7521 |    103 | JUST TENNIS    | 100890 | ACE TENNIS NET          |   116.00 |
+|  7521 |    103 | JUST TENNIS    | 102130 | RH: "GUIDE TO TENNIS"   |    34.00 |
+|  7521 |    103 | JUST TENNIS    | 200376 | SB ENERGY BAR-6 PACK    |    24.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 100871 | ACE TENNIS BALLS-6 PACK |   846.80 |
+|  7499 |    104 | EVERY MOUNTAIN | 101860 | SP TENNIS RACKET        |    24.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 100860 | ACE TENNIS RACKET I     |  3000.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 100861 | ACE TENNIS RACKET II    |   810.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 101863 | SP JUNIOR RACKET        |  1500.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 200380 | SB VITA SNACK-6 PACK    |   400.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 200376 | SB ENERGY BAR-6 PACK    |   240.00 |
+|  7499 |    104 | EVERY MOUNTAIN | 102130 | RH: "GUIDE TO TENNIS"   |   340.00 |
+|  7844 |    105 | K + T SPORTS   | 100860 | ACE TENNIS RACKET I     |  1750.00 |
+|  7844 |    105 | K + T SPORTS   | 100861 | ACE TENNIS RACKET II    |  4500.00 |
+|  7844 |    105 | K + T SPORTS   | 100870 | ACE TENNIS BALLS-3 PACK |  1400.00 |
+|  7844 |    105 | K + T SPORTS   | 100871 | ACE TENNIS BALLS-6 PACK |  2800.00 |
+|  7844 |    105 | K + T SPORTS   | 100890 | ACE TENNIS NET          | 29000.00 |
+|  7844 |    105 | K + T SPORTS   | 101860 | SP TENNIS RACKET        |  2400.00 |
+|  7844 |    105 | K + T SPORTS   | 101863 | SP JUNIOR RACKET        |  2500.00 |
+|  7844 |    105 | K + T SPORTS   | 102130 | RH: "GUIDE TO TENNIS"   |   340.00 |
+|  7844 |    105 | K + T SPORTS   | 200376 | SB ENERGY BAR-6 PACK    |   480.00 |
+|  7844 |    105 | K + T SPORTS   | 200380 | SB VITA SNACK-6 PACK    |  1200.00 |
+|  7521 |    106 | SHAPE UP       | 200376 | SB ENERGY BAR-6 PACK    |     2.40 |
+|  7521 |    106 | SHAPE UP       | 100890 | ACE TENNIS NET          |   174.00 |
+|  7521 |    106 | SHAPE UP       | 100861 | ACE TENNIS RACKET II    |    84.00 |
+|  7521 |    106 | SHAPE UP       | 100860 | ACE TENNIS RACKET I     |   440.00 |
+|  7499 |    107 | WOMENS SPORTS  | 100861 | ACE TENNIS RACKET II    |   180.00 |
+|  7499 |    107 | WOMENS SPORTS  | 100870 | ACE TENNIS BALLS-3 PACK |   280.00 |
+|  7499 |    107 | WOMENS SPORTS  | 100871 | ACE TENNIS BALLS-6 PACK |   250.00 |
+|  7844 |    108 | NORTH WOODS    | 100871 | ACE TENNIS BALLS-6 PACK |   560.00 |
+|  7844 |    108 | NORTH WOODS    | 101860 | SP TENNIS RACKET        |  4800.00 |
+|  7844 |    108 | NORTH WOODS    | 200380 | SB VITA SNACK-6 PACK    |   600.00 |
+|  7844 |    108 | NORTH WOODS    | 200376 | SB ENERGY BAR-6 PACK    |   440.00 |
++-------+--------+----------------+--------+-------------------------+----------+
+47 rows in set (0.00 sec)
+
+mysql> select * from orders;
++------+---------+---------------------+------+------+--------+--------------+------------+------------------+
+| ONUM | AMT     | ODATE               | CNUM | SNUM | type   | paymentType  | registered | delivery_partner |
++------+---------+---------------------+------+------+--------+--------------+------------+------------------+
+| 2322 |   750.1 | 1996-10-03 12:05:00 | NULL | 1004 | Online | PhonePe      |          0 | NULL             |
+| 2364 |   750.1 | 1996-10-03 12:07:00 | NULL | 1004 | Online | PhonePe      |          0 | NULL             |
+| 2475 |   750.1 | 1996-10-03 12:05:00 | NULL | 1004 | Online | PhonePe      |          0 | NULL             |
+| 3001 |   18.69 | 1996-10-03 12:30:00 | 2008 | 1007 | Online | Credit Cards |          1 | NULL             |
+| 3002 |  1900.1 | 1996-10-03 12:30:00 | 2007 | 1004 | Online | Wallets      |          1 | NULL             |
+| 3003 |  767.19 | 1996-10-03 13:45:00 | 2001 | 1001 | Online | Debit Cards  |          1 | NULL             |
+| 3005 | 5160.45 | 1996-10-03 14:00:00 | 2003 | 1002 | Online | Debit Cards  |          1 | NULL             |
+| 3006 | 1098.16 | 1996-10-03 13:37:00 | 2008 | 1007 | Online | Wallets      |          1 | NULL             |
+| 3007 |   75.75 | 1996-10-04 15:21:00 | 2002 | 1003 | Online | Credit Cards |          1 | NULL             |
+| 3008 |    4723 | 1996-10-05 12:07:00 | 2006 | 1001 | Cash   | COD          |          0 | NULL             |
+| 3009 | 1713.23 | 1996-10-04 15:21:00 | 2002 | 1003 | Online | Credit Cards |          1 | NULL             |
+| 3010 | 1309.95 | 1996-10-06 13:12:00 | 2004 | 1002 | Online | EMI Options  |          1 | NULL             |
+| 3011 | 9891.88 | 1996-10-06 13:09:00 | 2006 | 1001 | Online | EMI Options  |          1 | NULL             |
+| 3012 | 3455.78 | 1996-10-04 15:21:00 | 2002 | 1003 | Cash   | COD          |          0 | NULL             |
+| 3013 | 1245.98 | 1996-10-04 16:32:00 | 2002 | 1003 | Online | EMI Options  |          1 | NULL             |
+| 3014 | 3721.53 | 1996-10-05 12:45:00 | 2006 | 1001 | Cash   | COD          |          0 | NULL             |
+| 3015 |   734.5 | 1996-10-06 13:16:00 | 2004 | 1002 | Online | EMI Options  |          1 | NULL             |
+| 3016 | 1729.67 | 1996-10-06 13:18:00 | 2006 | 1001 | Online | Wallets      |          1 | NULL             |
+| 3017 |   18.69 | 1996-10-03 12:30:00 | 2001 | 1007 | Online | Credit Cards |          1 | NULL             |
+| 3018 |  767.19 | 1996-10-03 12:05:00 | 2002 | 1001 | Online | Wallets      |          1 | NULL             |
+| 3019 |  1900.1 | 1996-10-03 12:05:00 | 2007 | 1004 | Online | EMI Options  |          1 | NULL             |
+| 3020 | 5160.45 | 1996-10-03 14:00:00 | 2003 | 1007 | Cash   | COD          |          0 | NULL             |
+| 3021 | 1098.16 | 1996-10-03 13:37:00 | 2008 | 1007 | Online | Debit Cards  |          1 | NULL             |
+| 3022 | 1713.23 | 1996-10-04 15:21:00 | 2002 | 1003 | Cash   | COD          |          0 | NULL             |
+| 3023 |   75.75 | 1996-10-04 16:02:00 | 2002 | 1004 | Online | Wallets      |          1 | NULL             |
+| 3024 |    4723 | 1996-10-05 12:07:00 | 2006 | 1002 | Online | Credit Cards |          1 | NULL             |
+| 3025 | 1309.95 | 1996-10-06 13:12:00 | 2002 | 1002 | Online | Wallets      |          1 | NULL             |
+| 3026 | 9891.88 | 1996-10-06 13:09:00 | 2006 | 1001 | Online | Wallets      |          1 | NULL             |
+| 3027 | 3455.78 | 1996-10-04 15:21:00 | 2002 | 1003 | Cash   | COD          |          0 | NULL             |
+| 3028 | 1245.98 | 1996-10-04 16:32:00 | 2002 | 1003 | Online | Debit Cards  |          1 | NULL             |
+| 3029 | 3721.53 | 1996-10-05 12:45:00 | 2006 | 1001 | Online | Credit Cards |          1 | NULL             |
+| 3030 |   734.5 | 1996-10-06 13:16:00 | 2004 | 1002 | Cash   | COD          |          0 | NULL             |
+| 3031 | 1729.67 | 1996-10-06 13:07:00 | 2006 | 1007 | Online | Wallets      |          1 | NULL             |
+| 3032 | 3434.55 | 1996-01-26 17:09:12 | 2006 | 1007 | Online | Wallets      |          1 | NULL             |
+| 3033 |  522.23 | 1996-12-24 14:23:00 | 2002 | 1002 | Cash   | COD          |          0 | NULL             |
+| 3049 |  500.58 | 1996-03-14 07:45:19 | 2001 | 1003 | Cash   | COD          |          0 | NULL             |
+| 3050 |  1900.1 | 1996-10-03 12:05:00 | NULL | 1004 | Online | PhonePe      |          0 | NULL             |
+| 3074 |   457.4 | 1996-04-19 05:13:00 | 2008 | 1007 | Online | EMI Options  |          1 | NULL             |
+| 3119 |   125.5 | 1996-07-26 18:37:00 | 2007 | 1001 | Online | Wallets      |          1 | NULL             |
+| 4001 |   145.2 | 1996-05-13 20:47:00 | 2008 | 1003 | Online | EMI Options  |          1 | NULL             |
+| 4012 |   245.6 | 1996-03-06 13:07:00 | 2001 | 1002 | Online | Wallets      |          1 | NULL             |
+| 4021 |  600.65 | 1996-08-12 13:07:00 | 2001 | 1002 | Online | Wallets      |          1 | NULL             |
+| 4054 |  1200.8 | 1996-11-22 13:07:00 | 2004 | 1003 | Cash   | COD          |          0 | NULL             |
+| 5001 |  325.23 | 1996-11-04 15:21:00 | NULL | 1002 | Online | GPay         |          0 | NULL             |
+| 5011 |  138.35 | 1996-09-14 13:07:00 | 2001 | 1007 | Cash   | COD          |          0 | NULL             |
+| 5014 |  980.65 | 1996-08-23 13:07:00 | 2002 | 1007 | Online | Wallets      |          1 | NULL             |
+| 5015 | 2133.35 | 1996-06-23 13:07:00 | 2004 | 1007 | Online | EMI Options  |          1 | NULL             |
+| 5016 | 1000.95 | 1996-03-12 13:07:00 | 2002 | 1007 | Cash   | COD          |          0 | NULL             |
+| 5020 |  950.45 | 1996-10-03 14:00:00 | NULL | 1007 | Online | Paytm        |          0 | NULL             |
+| 5034 |  120.16 | 1996-11-03 13:37:00 | NULL | 1003 | Cash   | COD          |          0 | NULL             |
+| 5053 |  1500.5 | 1996-01-01 13:07:00 | 2006 | 1007 | Online | EMI Options  |          1 | NULL             |
+| 5056 |   750.1 | 1996-10-03 12:05:00 | NULL | 1007 | Online | PhonePe      |          0 | NULL             |
+| 5099 |  790.75 | 1996-04-24 13:07:00 | 2002 | 1007 | Online | EMI Options  |          1 | NULL             |
+| 6501 |  125.45 | 1996-06-13 13:07:00 | 2001 | 1001 | Online | EMI Options  |          1 | NULL             |
+| 6502 |  535.25 | 1996-08-24 13:07:00 | 2006 | 1004 | Cash   | COD          |          0 | NULL             |
+| 6503 | 1100.25 | 1996-07-26 13:07:00 | 2006 | 1007 | Online | Wallets      |          1 | NULL             |
+| 6504 | 1350.75 | 1996-07-21 13:07:00 | 2008 | 1007 | Cash   | COD          |          0 | NULL             |
+| 6605 |  1900.1 | 1996-10-03 12:05:00 | NULL | 1004 | Online | PhonePe      |          0 | NULL             |
+| 6606 | 5160.45 | 1996-10-03 14:00:00 | NULL | 1002 | Online | Paytm        |          0 | NULL             |
+| 6607 | 1098.16 | 1996-11-03 13:37:00 | NULL | 1007 | Cash   | COD          |          0 | NULL             |
+| 6608 | 1713.23 | 1996-11-04 15:21:00 | NULL | 1003 | Online | GPay         |          0 | NULL             |
++------+---------+---------------------+------+------+--------+--------------+------------+------------------+
+61 rows in set (0.00 sec)
+
+mysql> select ename, job from emp where job='manager';
++---------+---------+
+| ename   | job     |
++---------+---------+
+| JONES   | MANAGER |
+| BLAKE   | MANAGER |
+| CLARK   | MANAGER |
+| HOFFMAN | MANAGER |
+| ALEX    | MANAGER |
++---------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select ename, sal from emp where sal>=3000;
++---------+------+
+| ename   | sal  |
++---------+------+
+| AARAV   | 3350 |
+| SCOTT   | 3000 |
+| KING    | 5000 |
+| FRED    | 5000 |
+| FORD    | 3000 |
+| HOFFMAN | 4150 |
++---------+------+
+6 rows in set (0.00 sec)
+
+mysql> select ename from emp where ename like '_A%';
++---------+
+| ename   |
++---------+
+| BANDISH |
+| AARAV   |
+| WARD    |
+| MARTIN  |
+| JAMES   |
+| AARUSH  |
+| NATASHA |
+| SANGITA |
++---------+
+8 rows in set (0.00 sec)
+
+mysql> select empno, ename, hiredate, job from emp where deptno = 10;
++-------+--------+------------+-----------+
+| empno | ename  | hiredate   | job       |
++-------+--------+------------+-----------+
+|  7415 | AARAV  | 1981-12-31 | CLERK     |
+|  7421 | THOMAS | 1981-07-19 | CLERK     |
+|  7782 | CLARK  | 1981-06-09 | MANAGER   |
+|  7839 | KING   | 1981-11-17 | PRESIDENT |
+|  7934 | MILLER | 1982-01-23 | CLERK     |
++-------+--------+------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where sal>2000;
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD        | PHONE      | isActive |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+|  7415 | AARAV   | M      | CLERK          | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV      | NULL       | 7032300084 |        0 |
+|  7566 | JONES   | M      | MANAGER        | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB  | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE   | M      | MANAGER        | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN    | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK   | M      | MANAGER        | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK      | r50mpm     | 7032300001 |        1 |
+|  7788 | SCOTT   | M      | ANALYST        | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND | a12recmpm  | NULL       |        1 |
+|  7839 | KING    | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED    | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm  | NULL       |        1 |
+|  7902 | FORD    | M      | ANALYST        | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO    | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN | M      | MANAGER        | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL   | sales@2017 | NULL       |        1 |
+|  7920 | GRASS   | M      | SALESMAN       | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS      | sales@2017 | NULL       |        1 |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> select ename from emp where deptno in(10,20) and ename like 'A%B';
+Empty set (0.00 sec)
+
+mysql> select * from emp where hiredate = '1990-12-21';
+Empty set (0.00 sec)
+
+mysql> select empno, ename, job,sal from emp where deptno = 10;
++-------+--------+-----------+------+
+| empno | ename  | job       | sal  |
++-------+--------+-----------+------+
+|  7415 | AARAV  | CLERK     | 3350 |
+|  7421 | THOMAS | CLERK     | 1750 |
+|  7782 | CLARK  | MANAGER   | 2450 |
+|  7839 | KING   | PRESIDENT | 5000 |
+|  7934 | MILLER | CLERK     | 1300 |
++-------+--------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where sal>25000 order by sal desc;
+Empty set (0.00 sec)
+
+mysql> select ename from emp where ename like '%f%';
++---------+
+| ename   |
++---------+
+| FRED    |
+| FORD    |
+| HOFFMAN |
++---------+
+3 rows in set (0.00 sec)
+
+mysql> select empno, ename, job,sal from emp where deptno = 10;
++-------+--------+-----------+------+
+| empno | ename  | job       | sal  |
++-------+--------+-----------+------+
+|  7415 | AARAV  | CLERK     | 3350 |
+|  7421 | THOMAS | CLERK     | 1750 |
+|  7782 | CLARK  | MANAGER   | 2450 |
+|  7839 | KING   | PRESIDENT | 5000 |
+|  7934 | MILLER | CLERK     | 1300 |
++-------+--------+-----------+------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp where sal>25000 order by sal desc;
+Empty set (0.00 sec)
+
+mysql> select ename from emp where ename like '%f%';
++---------+
+| ename   |
++---------+
+| FRED    |
+| FORD    |
+| HOFFMAN |
++---------+
+3 rows in set (0.00 sec)
+
+mysql> select dname, deptno from dept order by dname desc;
++------------+--------+
+| dname      | deptno |
++------------+--------+
+| SALES      |     30 |
+| RESEARCH   |     20 |
+| OPERATIONS |     40 |
+| IT         |     60 |
+| HR         |     50 |
+| ACCOUNTING |     10 |
++------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select ename, empno, job, sal from emp where sal>1000 and sal<2000;
++----------+-------+---------------------+------+
+| ename    | empno | job                 | sal  |
++----------+-------+---------------------+------+
+| GITA     |  6001 | Compliance officers | 1750 |
+| VRUSHALI |  6129 | Compliance officers | 1750 |
+| SHARMIN  |  6473 | Public Relation     | 1750 |
+| BANDISH  |  6781 | Public Relation     | 1750 |
+| THOMAS   |  7421 | CLERK               | 1750 |
+| ALLEN    |  7499 | SALESMAN            | 1600 |
+| WARD     |  7521 | SALESMAN            | 1250 |
+| MARTIN   |  7654 | SALESMAN            | 1250 |
+| TURNER   |  7844 | SALESMAN            | 1500 |
+| ADAMS    |  7876 | CLERK               | 1100 |
+| MILLER   |  7934 | CLERK               | 1300 |
+| AARUSH   |  7945 | SALESMAN            | 1350 |
+| ALEX     |  7949 | MANAGER             | 1250 |
+| NATASHA  |  8433 | CLERK               | 1750 |
+| SANGITA  |  9400 | Compliance officers | 1750 |
+| SUPRIYA  |  9473 | ANALYST             | 1750 |
++----------+-------+---------------------+------+
+16 rows in set (0.00 sec)
+
+mysql> select sal, (sal+(sal*0.011)) as 'bonus sal' from emp;
++------+-----------+
+| sal  | bonus sal |
++------+-----------+
+| 1750 |  1769.250 |
+| 1750 |  1769.250 |
+| 1750 |  1769.250 |
+| 1750 |  1769.250 |
+|  800 |   808.800 |
+| 3350 |  3386.850 |
+| 1750 |  1769.250 |
+| 1600 |  1617.600 |
+| 1250 |  1263.750 |
+| 2975 |  3007.725 |
+| 1250 |  1263.750 |
+| 2850 |  2881.350 |
+| 2450 |  2476.950 |
+| 3000 |  3033.000 |
+| 5000 |  5055.000 |
+| 5000 |  5055.000 |
+| 1500 |  1516.500 |
+| 1100 |  1112.100 |
+| 2000 |  2022.000 |
+| 1000 |  1011.000 |
+|  950 |   960.450 |
+| 3000 |  3033.000 |
+| 4150 |  4195.650 |
+| 2575 |  2603.325 |
+| 1300 |  1314.300 |
+| 1350 |  1364.850 |
+| 1250 |  1263.750 |
+| 1750 |  1769.250 |
+| 1750 |  1769.250 |
+| 1750 |  1769.250 |
++------+-----------+
+30 rows in set (0.00 sec)
+
+mysql> select ename, job, deptno from emp where deptno in(30,40);
++---------+---------------------+--------+
+| ename   | job                 | deptno |
++---------+---------------------+--------+
+| GITA    | Compliance officers |     30 |
+| ALLEN   | SALESMAN            |     30 |
+| WARD    | SALESMAN            |     30 |
+| MARTIN  | SALESMAN            |     30 |
+| BLAKE   | MANAGER             |     30 |
+| TURNER  | SALESMAN            |     30 |
+| JAMES   | CLERK               |     30 |
+| HOFFMAN | MANAGER             |     30 |
+| GRASS   | SALESMAN            |     30 |
+| AARUSH  | SALESMAN            |     30 |
+| ALEX    | MANAGER             |     30 |
+| NATASHA | CLERK               |     30 |
++---------+---------------------+--------+
+12 rows in set (0.00 sec)
+
+mysql> select ename, sal, job from emp where (job='clerk' or job='manager') and sal>1500;
++---------+------+---------+
+| ename   | sal  | job     |
++---------+------+---------+
+| AARAV   | 3350 | CLERK   |
+| THOMAS  | 1750 | CLERK   |
+| JONES   | 2975 | MANAGER |
+| BLAKE   | 2850 | MANAGER |
+| CLARK   | 2450 | MANAGER |
+| HOFFMAN | 4150 | MANAGER |
+| NATASHA | 1750 | CLERK   |
++---------+------+---------+
+7 rows in set (0.00 sec)
+
+mysql> select ename, sal, comm as 'Commision earned' from emp where sal>comm order by sal desc, ename ;
++--------+------+------------------+
+| ename  | sal  | Commision earned |
++--------+------+------------------+
+| ALLEN  | 1600 |              300 |
+| TURNER | 1500 |                0 |
+| ALEX   | 1250 |              500 |
+| WARD   | 1250 |              500 |
++--------+------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> select ename, job from emp where job in('salesman','manager') and ename like '%S';
++-------+----------+
+| ename | job      |
++-------+----------+
+| JONES | MANAGER  |
+| GRASS | SALESMAN |
++-------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select ename, sal from emp where sal>1000 and sal<2200;
++----------+------+
+| ename    | sal  |
++----------+------+
+| GITA     | 1750 |
+| VRUSHALI | 1750 |
+| SHARMIN  | 1750 |
+| BANDISH  | 1750 |
+| THOMAS   | 1750 |
+| ALLEN    | 1600 |
+| WARD     | 1250 |
+| MARTIN   | 1250 |
+| TURNER   | 1500 |
+| ADAMS    | 1100 |
+| Ruhan    | 2000 |
+| MILLER   | 1300 |
+| AARUSH   | 1350 |
+| ALEX     | 1250 |
+| NATASHA  | 1750 |
+| SANGITA  | 1750 |
+| SUPRIYA  | 1750 |
++----------+------+
+17 rows in set (0.00 sec)
+
+mysql> select ename, sal from emp where job='clerk';
++---------+------+
+| ename   | sal  |
++---------+------+
+| SMITH   |  800 |
+| AARAV   | 3350 |
+| THOMAS  | 1750 |
+| ADAMS   | 1100 |
+| JAMES   |  950 |
+| MILLER  | 1300 |
+| NATASHA | 1750 |
++---------+------+
+7 rows in set (0.00 sec)
+
+mysql> select deptno,ename from emp where sal<2500;
++--------+----------+
+| deptno | ename    |
++--------+----------+
+|     30 | GITA     |
+|     50 | VRUSHALI |
+|     20 | SHARMIN  |
+|     20 | BANDISH  |
+|     20 | SMITH    |
+|     10 | THOMAS   |
+|     30 | ALLEN    |
+|     30 | WARD     |
+|     30 | MARTIN   |
+|     10 | CLARK    |
+|     30 | TURNER   |
+|     20 | ADAMS    |
+|     60 | Ruhan    |
+|     60 | Neel     |
+|     30 | JAMES    |
+|     10 | MILLER   |
+|     30 | AARUSH   |
+|     30 | ALEX     |
+|     30 | NATASHA  |
+|     50 | SANGITA  |
+|     50 | SUPRIYA  |
++--------+----------+
+21 rows in set (0.00 sec)
+
+mysql> select empno,ename, job from emp where job='president';
++-------+-------+-----------+
+| empno | ename | job       |
++-------+-------+-----------+
+|  7839 | KING  | PRESIDENT |
++-------+-------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select ename, job from emp where job in('clerk','analyst','salesman');
++---------+----------+
+| ename   | job      |
++---------+----------+
+| SMITH   | CLERK    |
+| AARAV   | CLERK    |
+| THOMAS  | CLERK    |
+| ALLEN   | SALESMAN |
+| WARD    | SALESMAN |
+| MARTIN  | SALESMAN |
+| SCOTT   | ANALYST  |
+| TURNER  | SALESMAN |
+| ADAMS   | CLERK    |
+| JAMES   | CLERK    |
+| FORD    | ANALYST  |
+| GRASS   | SALESMAN |
+| MILLER  | CLERK    |
+| AARUSH  | SALESMAN |
+| NATASHA | CLERK    |
+| SUPRIYA | ANALYST  |
++---------+----------+
+16 rows in set (0.00 sec)
+
+mysql> select ename from emp where ename like 'B%' or ename like 'M%';
++---------+
+| ename   |
++---------+
+| BANDISH |
+| MARTIN  |
+| BLAKE   |
+| MILLER  |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> select ename from emp order by ename;
++----------+
+| ename    |
++----------+
+| AARAV    |
+| AARUSH   |
+| ADAMS    |
+| ALEX     |
+| ALLEN    |
+| BANDISH  |
+| BLAKE    |
+| CLARK    |
+| FORD     |
+| FRED     |
+| GITA     |
+| GRASS    |
+| HOFFMAN  |
+| JAMES    |
+| JONES    |
+| KING     |
+| MARTIN   |
+| MILLER   |
+| NATASHA  |
+| Neel     |
+| Ruhan    |
+| SANGITA  |
+| SCOTT    |
+| SHARMIN  |
+| SMITH    |
+| SUPRIYA  |
+| THOMAS   |
+| TURNER   |
+| VRUSHALI |
+| WARD     |
++----------+
+30 rows in set (0.00 sec)
+
+mysql> select * from emp where comm>((5/100)*sal);
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME  | GENDER | JOB      | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7499 | ALLEN  | M      | SALESMAN | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD   | M      | SALESMAN | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7654 | MARTIN | M      | SALESMAN | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7920 | GRASS  | M      | SALESMAN | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7934 | MILLER | M      | CLERK    | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7945 | AARUSH | M      | SALESMAN | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7949 | ALEX   | M      | MANAGER  | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> select ename, deptno from emp where empno=7566;
++-------+--------+
+| ename | deptno |
++-------+--------+
+| JONES |     20 |
++-------+--------+
+1 row in set (0.00 sec)
+
+mysql> select ename as NAME, sal as 'Monthly Salary' from emp where sal>1500 and deptno in(10,30);
++---------+----------------+
+| NAME    | Monthly Salary |
++---------+----------------+
+| GITA    |           1750 |
+| AARAV   |           3350 |
+| THOMAS  |           1750 |
+| ALLEN   |           1600 |
+| BLAKE   |           2850 |
+| CLARK   |           2450 |
+| KING    |           5000 |
+| HOFFMAN |           4150 |
+| GRASS   |           2575 |
+| NATASHA |           1750 |
++---------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> select ename, sal,comm from emp where comm is not null order by sal desc,comm desc;
++--------+------+------+
+| ename  | sal  | comm |
++--------+------+------+
+| GRASS  | 2575 | 2700 |
+| ALLEN  | 1600 |  300 |
+| TURNER | 1500 |    0 |
+| AARUSH | 1350 | 2700 |
+| MILLER | 1300 | 1300 |
+| MARTIN | 1250 | 1400 |
+| WARD   | 1250 |  500 |
+| ALEX   | 1250 |  500 |
++--------+------+------+
+8 rows in set (0.00 sec)
+
+mysql> select ename from emp where ename like '__A%';
++---------+
+| ename   |
++---------+
+| SHARMIN |
+| BLAKE   |
+| CLARK   |
+| ADAMS   |
+| GRASS   |
++---------+
+5 rows in set (0.00 sec)
+
+mysql> elect ename from emp where ename like '%l%l%' and (deptno=30 or mgr =7782);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'elect ename from emp where ename like '%l%l%' and (deptno=30 or mgr =7782)' at line 1
+mysql> select ename from emp where ename like '%ls%ls%' and (deptno=30 or mgr =7782);
+Empty set (0.01 sec)
+
+mysql> select ename, job, sal from emp where job in('clerk', 'analyst') and sal not in(1000, 3000, 5000);
++---------+---------+------+
+| ename   | job     | sal  |
++---------+---------+------+
+| SMITH   | CLERK   |  800 |
+| AARAV   | CLERK   | 3350 |
+| THOMAS  | CLERK   | 1750 |
+| ADAMS   | CLERK   | 1100 |
+| JAMES   | CLERK   |  950 |
+| MILLER  | CLERK   | 1300 |
+| NATASHA | CLERK   | 1750 |
+| SUPRIYA | ANALYST | 1750 |
++---------+---------+------+
+8 rows in set (0.00 sec)
+
+mysql> select ename, sal, comm from emp where comm > (Sal+sal*0.1);
++--------+------+------+
+| ename  | sal  | comm |
++--------+------+------+
+| MARTIN | 1250 | 1400 |
+| AARUSH | 1350 | 2700 |
++--------+------+------+
+2 rows in set (0.00 sec)
+
+mysql> select empno, ename, (0.1+(sal*12)+comm) as 'Gross Salary' from emp where deptno in(20, 30) order by empno;
++-------+---------+--------------+
+| empno | ename   | Gross Salary |
++-------+---------+--------------+
+|  6001 | GITA    |         NULL |
+|  6473 | SHARMIN |         NULL |
+|  6781 | BANDISH |         NULL |
+|  7369 | SMITH   |         NULL |
+|  7499 | ALLEN   |      19500.1 |
+|  7521 | WARD    |      15500.1 |
+|  7566 | JONES   |         NULL |
+|  7654 | MARTIN  |      16400.1 |
+|  7698 | BLAKE   |         NULL |
+|  7788 | SCOTT   |         NULL |
+|  7840 | FRED    |         NULL |
+|  7844 | TURNER  |      18000.1 |
+|  7876 | ADAMS   |         NULL |
+|  7900 | JAMES   |         NULL |
+|  7902 | FORD    |         NULL |
+|  7919 | HOFFMAN |         NULL |
+|  7920 | GRASS   |      33600.1 |
+|  7945 | AARUSH  |      18900.1 |
+|  7949 | ALEX    |      15500.1 |
+|  8433 | NATASHA |         NULL |
++-------+---------+--------------+
+20 rows in set (0.00 sec)
+
+mysql> select empno, ename, sal,round((sal + (sal*0.15))) as 'New Salary' from emp;
++-------+----------+------+------------+
+| empno | ename    | sal  | New Salary |
++-------+----------+------+------------+
+|  6001 | GITA     | 1750 |       2013 |
+|  6129 | VRUSHALI | 1750 |       2013 |
+|  6473 | SHARMIN  | 1750 |       2013 |
+|  6781 | BANDISH  | 1750 |       2013 |
+|  7369 | SMITH    |  800 |        920 |
+|  7415 | AARAV    | 3350 |       3853 |
+|  7421 | THOMAS   | 1750 |       2013 |
+|  7499 | ALLEN    | 1600 |       1840 |
+|  7521 | WARD     | 1250 |       1438 |
+|  7566 | JONES    | 2975 |       3421 |
+|  7654 | MARTIN   | 1250 |       1438 |
+|  7698 | BLAKE    | 2850 |       3278 |
+|  7782 | CLARK    | 2450 |       2818 |
+|  7788 | SCOTT    | 3000 |       3450 |
+|  7839 | KING     | 5000 |       5750 |
+|  7840 | FRED     | 5000 |       5750 |
+|  7844 | TURNER   | 1500 |       1725 |
+|  7876 | ADAMS    | 1100 |       1265 |
+|  7888 | Ruhan    | 2000 |       2300 |
+|  7889 | Neel     | 1000 |       1150 |
+|  7900 | JAMES    |  950 |       1093 |
+|  7902 | FORD     | 3000 |       3450 |
+|  7919 | HOFFMAN  | 4150 |       4773 |
+|  7920 | GRASS    | 2575 |       2961 |
+|  7934 | MILLER   | 1300 |       1495 |
+|  7945 | AARUSH   | 1350 |       1553 |
+|  7949 | ALEX     | 1250 |       1438 |
+|  8433 | NATASHA  | 1750 |       2013 |
+|  9400 | SANGITA  | 1750 |       2013 |
+|  9473 | SUPRIYA  | 1750 |       2013 |
++-------+----------+------+------------+
+30 rows in set (0.00 sec)
+
+mysql> select ename , length(ename) as Length, concat(upper(substr(ename,1,1)),lower(substr(ename,2))) from emp where ename like 'J%' or ename like 'A%' or ename like 'M%';
++--------+--------+---------------------------------------------------------+
+| ename  | Length | concat(upper(substr(ename,1,1)),lower(substr(ename,2))) |
++--------+--------+---------------------------------------------------------+
+| AARAV  |      5 | Aarav                                                   |
+| ALLEN  |      5 | Allen                                                   |
+| JONES  |      5 | Jones                                                   |
+| MARTIN |      6 | Martin                                                  |
+| ADAMS  |      5 | Adams                                                   |
+| JAMES  |      5 | James                                                   |
+| MILLER |      6 | Miller                                                  |
+| AARUSH |      6 | Aarush                                                  |
+| ALEX   |      4 | Alex                                                    |
++--------+--------+---------------------------------------------------------+
+9 rows in set (0.00 sec)
+
+mysql> select ename, case when comm is null then 'No Commission' else comm end as 'Commission' from emp;
++----------+---------------+
+| ename    | Commission    |
++----------+---------------+
+| GITA     | No Commission |
+| VRUSHALI | No Commission |
+| SHARMIN  | No Commission |
+| BANDISH  | No Commission |
+| SMITH    | No Commission |
+| AARAV    | No Commission |
+| THOMAS   | No Commission |
+| ALLEN    | 300           |
+| WARD     | 500           |
+| JONES    | No Commission |
+| MARTIN   | 1400          |
+| BLAKE    | No Commission |
+| CLARK    | No Commission |
+| SCOTT    | No Commission |
+| KING     | No Commission |
+| FRED     | No Commission |
+| TURNER   | 0             |
+| ADAMS    | No Commission |
+| Ruhan    | No Commission |
+| Neel     | No Commission |
+| JAMES    | No Commission |
+| FORD     | No Commission |
+| HOFFMAN  | No Commission |
+| GRASS    | 2700          |
+| MILLER   | 1300          |
+| AARUSH   | 2700          |
+| ALEX     | 500           |
+| NATASHA  | No Commission |
+| SANGITA  | No Commission |
+| SUPRIYA  | No Commission |
++----------+---------------+
+30 rows in set (0.00 sec)
+
+mysql> select custname, amount, round(((amount + amount*0.08) - amount)) as 'Profit earned' from sales;
++----------------+----------+---------------+
+| custname       | amount   | Profit earned |
++----------------+----------+---------------+
+| JOCKSPORTS     |  1703.40 |           136 |
+| JOCKSPORTS     |   485.00 |            39 |
+| JOCKSPORTS     |   292.50 |            23 |
+| JOCKSPORTS     |    50.00 |             4 |
+| JOCKSPORTS     |   350.00 |            28 |
+| JOCKSPORTS     |  2400.00 |           192 |
+| TKB SPORT SHOP |    35.00 |             3 |
+| TKB SPORT SHOP |     8.40 |             1 |
+| TKB SPORT SHOP |    58.00 |             5 |
+| VOLLYRITE      |  3306.00 |           264 |
+| VOLLYRITE      | 16569.00 |          1326 |
+| VOLLYRITE      |  2300.50 |           184 |
+| VOLLYRITE      |  5600.00 |           448 |
+| JUST TENNIS    |   450.00 |            36 |
+| JUST TENNIS    |   140.00 |            11 |
+| JUST TENNIS    |   116.00 |             9 |
+| JUST TENNIS    |    34.00 |             3 |
+| JUST TENNIS    |    24.00 |             2 |
+| EVERY MOUNTAIN |   846.80 |            68 |
+| EVERY MOUNTAIN |    24.00 |             2 |
+| EVERY MOUNTAIN |  3000.00 |           240 |
+| EVERY MOUNTAIN |   810.00 |            65 |
+| EVERY MOUNTAIN |  1500.00 |           120 |
+| EVERY MOUNTAIN |   400.00 |            32 |
+| EVERY MOUNTAIN |   240.00 |            19 |
+| EVERY MOUNTAIN |   340.00 |            27 |
+| K + T SPORTS   |  1750.00 |           140 |
+| K + T SPORTS   |  4500.00 |           360 |
+| K + T SPORTS   |  1400.00 |           112 |
+| K + T SPORTS   |  2800.00 |           224 |
+| K + T SPORTS   | 29000.00 |          2320 |
+| K + T SPORTS   |  2400.00 |           192 |
+| K + T SPORTS   |  2500.00 |           200 |
+| K + T SPORTS   |   340.00 |            27 |
+| K + T SPORTS   |   480.00 |            38 |
+| K + T SPORTS   |  1200.00 |            96 |
+| SHAPE UP       |     2.40 |             0 |
+| SHAPE UP       |   174.00 |            14 |
+| SHAPE UP       |    84.00 |             7 |
+| SHAPE UP       |   440.00 |            35 |
+| WOMENS SPORTS  |   180.00 |            14 |
+| WOMENS SPORTS  |   280.00 |            22 |
+| WOMENS SPORTS  |   250.00 |            20 |
+| NORTH WOODS    |   560.00 |            45 |
+| NORTH WOODS    |  4800.00 |           384 |
+| NORTH WOODS    |   600.00 |            48 |
+| NORTH WOODS    |   440.00 |            35 |
++----------------+----------+---------------+
+47 rows in set (0.00 sec)
+
+mysql> select concat(upper(substring(name,1,1)),lower(substring(name,2))), repid, creditlimit,lpad(round((creditlimit + (creditlimit*0.25))),10,'$') as 'New credeitlimit' from customer;
++-------------------------------------------------------------+-------+-------------+------------------+
+| concat(upper(substring(name,1,1)),lower(substring(name,2))) | repid | creditlimit | New credeitlimit |
++-------------------------------------------------------------+-------+-------------+------------------+
+| Jocksports                                                  |  7844 |     5000.00 | $$$$$$6250       |
+| Tkb sport shop                                              |  7521 |    10000.00 | $$$$$12500       |
+| Vollyrite                                                   |  7654 |     7000.00 | $$$$$$8750       |
+| Just tennis                                                 |  7521 |     3000.00 | $$$$$$3750       |
+| Every mountain                                              |  7499 |    10000.00 | $$$$$12500       |
+| K + t sports                                                |  7844 |     5000.00 | $$$$$$6250       |
+| Shape up                                                    |  7521 |     6000.00 | $$$$$$7500       |
+| Womens sports                                               |  7499 |    10000.00 | $$$$$12500       |
+| North woods                                                 |  7844 |     8000.00 | $$$$$10000       |
+| Saleel sports                                               |  2002 |     8000.00 | $$$$$10000       |
+| Raj sports center                                           |  2342 |    25000.00 | $$$$$31250       |
+| West woods                                                  |  7870 |     8000.00 | $$$$$10000       |
+| South woods                                                 |  7869 |     8000.00 | $$$$$10000       |
++-------------------------------------------------------------+-------+-------------+------------------+
+13 rows in set (0.00 sec)
+
+mysql> select ename, case when deptno=10 then 'Belongs to Dept 10' when deptno=20 then 'Belongs to Dept 20' else 'Neither 10 nor 20' end as 'Department' from emp;
++----------+--------------------+
+| ename    | Department         |
++----------+--------------------+
+| GITA     | Neither 10 nor 20  |
+| VRUSHALI | Neither 10 nor 20  |
+| SHARMIN  | Belongs to Dept 20 |
+| BANDISH  | Belongs to Dept 20 |
+| SMITH    | Belongs to Dept 20 |
+| AARAV    | Belongs to Dept 10 |
+| THOMAS   | Belongs to Dept 10 |
+| ALLEN    | Neither 10 nor 20  |
+| WARD     | Neither 10 nor 20  |
+| JONES    | Belongs to Dept 20 |
+| MARTIN   | Neither 10 nor 20  |
+| BLAKE    | Neither 10 nor 20  |
+| CLARK    | Belongs to Dept 10 |
+| SCOTT    | Belongs to Dept 20 |
+| KING     | Belongs to Dept 10 |
+| FRED     | Belongs to Dept 20 |
+| TURNER   | Neither 10 nor 20  |
+| ADAMS    | Belongs to Dept 20 |
+| Ruhan    | Neither 10 nor 20  |
+| Neel     | Neither 10 nor 20  |
+| JAMES    | Neither 10 nor 20  |
+| FORD     | Belongs to Dept 20 |
+| HOFFMAN  | Neither 10 nor 20  |
+| GRASS    | Neither 10 nor 20  |
+| MILLER   | Belongs to Dept 10 |
+| AARUSH   | Neither 10 nor 20  |
+| ALEX     | Neither 10 nor 20  |
+| NATASHA  | Neither 10 nor 20  |
+| SANGITA  | Neither 10 nor 20  |
+| SUPRIYA  | Neither 10 nor 20  |
++----------+--------------------+
+30 rows in set (0.00 sec)
+
+mysql> select concat(upper(substring(ename,1,1)),lower(substring(ename,2))) as 'Name', substring(ename,1,1) as 'Abbreviated Name',case when comm is not null then (sal+(comm*12)) else 600 end as 'Compensation' from emp;
++----------+------------------+--------------+
+| Name     | Abbreviated Name | Compensation |
++----------+------------------+--------------+
+| Gita     | G                |          600 |
+| Vrushali | V                |          600 |
+| Sharmin  | S                |          600 |
+| Bandish  | B                |          600 |
+| Smith    | S                |          600 |
+| Aarav    | A                |          600 |
+| Thomas   | T                |          600 |
+| Allen    | A                |         5200 |
+| Ward     | W                |         7250 |
+| Jones    | J                |          600 |
+| Martin   | M                |        18050 |
+| Blake    | B                |          600 |
+| Clark    | C                |          600 |
+| Scott    | S                |          600 |
+| King     | K                |          600 |
+| Fred     | F                |          600 |
+| Turner   | T                |         1500 |
+| Adams    | A                |          600 |
+| Ruhan    | R                |          600 |
+| Neel     | N                |          600 |
+| James    | J                |          600 |
+| Ford     | F                |          600 |
+| Hoffman  | H                |          600 |
+| Grass    | G                |        34975 |
+| Miller   | M                |        16900 |
+| Aarush   | A                |        33750 |
+| Alex     | A                |         7250 |
+| Natasha  | N                |          600 |
+| Sangita  | S                |          600 |
+| Supriya  | S                |          600 |
++----------+------------------+--------------+
+30 rows in set (0.00 sec)
+
+mysql> select ordid, total, case when commplan='A' then 'Anonymous' when commplan='B' then 'Business' when commplan='C' then 'Casual' else 'Commision Not Allowed' end as 'Commission Plan' from ord;
++-------+----------+-----------------------+
+| ordid | total    | Commission Plan       |
++-------+----------+-----------------------+
+|   601 |     2.40 | Anonymous             |
+|   602 |    56.00 | Business              |
+|   603 |   224.00 | Commision Not Allowed |
+|   604 |   698.00 | Anonymous             |
+|   606 |     3.40 | Anonymous             |
+|   607 |     5.60 | Casual                |
+|   608 |    35.20 | Casual                |
+|   609 |    97.50 | Business              |
+|   610 |   101.40 | Anonymous             |
+|   611 |    45.00 | Business              |
+|   612 |  5860.00 | Casual                |
+|   613 |  6400.00 | Commision Not Allowed |
+|   614 | 23940.00 | Commision Not Allowed |
+|   615 |   710.00 | Commision Not Allowed |
+|   616 |   764.00 | Commision Not Allowed |
+|   617 | 46370.00 | Commision Not Allowed |
+|   618 |  3510.50 | Anonymous             |
+|   619 |  1260.00 | Commision Not Allowed |
+|   620 |  4450.00 | Commision Not Allowed |
+|   621 |   730.00 | Anonymous             |
+|   622 |  1125.00 | Anonymous             |
+|   624 |   189.00 | Casual                |
+|   625 |  1255.00 | Commision Not Allowed |
+|   626 |  1675.00 | Commision Not Allowed |
+|   627 |   250.00 | Commision Not Allowed |
+|   628 |   473.93 | Anonymous             |
+|   629 |   289.99 | Anonymous             |
+|   630 |   362.12 | Commision Not Allowed |
+|   631 |   232.87 | Commision Not Allowed |
+|   632 |   473.93 | Anonymous             |
+|   633 |   289.99 | Anonymous             |
+|   634 |   362.12 | Commision Not Allowed |
+|   635 |   232.87 | Commision Not Allowed |
++-------+----------+-----------------------+
+33 rows in set (0.00 sec)
+
+mysql> select ename, city from emp where city='boston';
+ERROR 1054 (42S22): Unknown column 'city' in 'field list'
+mysql> select ename from emp where substring(city,2,1) in('a','h');
+ERROR 1054 (42S22): Unknown column 'city' in 'where clause'
+mysql> select * from emp;
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7415 | AARAV    | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7788 | SCOTT    | M      | ANALYST             | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7839 | KING     | M      | PRESIDENT           | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING         | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE   | a12recmpm  | NULL       |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD     | M      | ANALYST             | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL     | sales@2017 | NULL       |        1 |
+|  7920 | GRASS    | M      | SALESMAN            | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7945 | AARUSH   | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+30 rows in set (0.00 sec)

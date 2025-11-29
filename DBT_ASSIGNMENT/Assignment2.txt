@@ -1,0 +1,492 @@
+1.Display the Employee Name, Job, and Start Date of Employees hired from February 1981 to May 1981.
+SELECT ENAME, JOB, HIREDATE FROM EMP WHERE HIREDATE BETWEEN '1981-02-01' AND '1981-05-31';
++-------+----------+------------+
+| ENAME | JOB      | HIREDATE   |
++-------+----------+------------+
+| ALLEN | SALESMAN | 1981-02-20 |
+| WARD  | SALESMAN | 1981-02-22 |
+| JONES | MANAGER  | 1981-04-02 |
+| BLAKE | MANAGER  | 1981-05-01 |
++-------+----------+------------+
+4 rows in set (0.00 sec)
+
+
+2.	Display the Name and Hiredate of every Employee who was hired in 1982.
+SELECT ENAME, HIREDATE FROM EMP WHERE YEAR(HIREDATE) = 1982;
++---------+------------+
+| ENAME   | HIREDATE   |
++---------+------------+
+| SCOTT   | 1982-12-09 |
+| HOFFMAN | 1982-03-24 |
+| MILLER  | 1982-01-23 |
+| ALEX    | 1982-01-24 |
++---------+------------+
+4 rows in set (0.00 sec)
+
+
+3.	Write a query to display the current date. Label the column as Current Date.
+SELECT CURDATE() AS 'Current Date';
++--------------+
+| Current Date |
++--------------+
+| 2025-11-28   |
++--------------+
+1 row in set (0.00 sec)
+
+
+4.	Display the Employee’s Name, Hiredate, Salary and Review Date, which is first Monday after six months of service.
+SELECT ENAME, HIREDATE, SAL, DATE_ADD(DATE_ADD(HIREDATE, INTERVAL 6 MONTH), INTERVAL (8 - DAYOFWEEK(DATE_ADD(HIREDATE, INTERVAL 6 MONTH))) % 7 DAY) AS Review_Date FROM EMP;
++----------+------------+------+-------------+
+| ENAME    | HIREDATE   | SAL  | Review_Date |
++----------+------------+------+-------------+
+| GITA     | 1981-07-19 | 1750 | 1982-01-24  |
+| VRUSHALI | 1981-07-19 | 1750 | 1982-01-24  |
+| SHARMIN  | 1981-07-19 | 1750 | 1982-01-24  |
+| BANDISH  | 1981-07-19 | 1750 | 1982-01-24  |
+| SMITH    | 1980-12-17 |  800 | 1981-06-21  |
+| AARAV    | 1981-12-31 | 3350 | 1982-07-04  |
+| THOMAS   | 1981-07-19 | 1750 | 1982-01-24  |
+| ALLEN    | 1981-02-20 | 1600 | 1981-08-23  |
+| WARD     | 1981-02-22 | 1250 | 1981-08-23  |
+| JONES    | 1981-04-02 | 2975 | 1981-10-04  |
+| MARTIN   | 1981-09-28 | 1250 | 1982-03-28  |
+| BLAKE    | 1981-05-01 | 2850 | 1981-11-01  |
+| CLARK    | 1981-06-09 | 2450 | 1981-12-13  |
+| SCOTT    | 1982-12-09 | 3000 | 1983-06-12  |
+| KING     | 1981-11-17 | 5000 | 1982-05-23  |
+| FRED     | 1983-08-09 | 5000 | 1984-02-12  |
+| TURNER   | 1981-09-08 | 1500 | 1982-03-14  |
+| ADAMS    | 1983-01-12 | 1100 | 1983-07-17  |
+| Ruhan    | 1983-08-09 | 2000 | 1984-02-12  |
+| Neel     | 1983-08-09 | 1000 | 1984-02-12  |
+| JAMES    | 1981-12-03 |  950 | 1982-06-06  |
+| FORD     | 1981-12-03 | 3000 | 1982-06-06  |
+| HOFFMAN  | 1982-03-24 | 4150 | 1982-09-26  |
+| GRASS    | 1980-02-14 | 2575 | 1980-08-17  |
+| MILLER   | 1982-01-23 | 1300 | 1982-07-25  |
+| AARUSH   | 1980-02-14 | 1350 | 1980-08-17  |
+| ALEX     | 1982-01-24 | 1250 | 1982-07-25  |
+| NATASHA  | 1981-07-19 | 1750 | 1982-01-24  |
+| SANGITA  | 1981-07-19 | 1750 | 1982-01-24  |
+| SUPRIYA  | 1981-07-19 | 1750 | 1982-01-24  |
++----------+------------+------+-------------+
+30 rows in set (0.00 sec)
+
+
+5.	Modify the query to display the dates as “Sunday, the Seventh of September, 1981”.
+SELECT DATE_FORMAT(HIREDATE, '%W, the %D of %M, %Y') AS Formatted_Date FROM EMP;
++---------------------------------------+
+| Formatted_Date                        |
++---------------------------------------+
+| Sunday, the 19th of July, 1981        |
+| Sunday, the 19th of July, 1981        |
+| Sunday, the 19th of July, 1981        |
+| Sunday, the 19th of July, 1981        |
+| Wednesday, the 17th of December, 1980 |
+| Thursday, the 31st of December, 1981  |
+| Sunday, the 19th of July, 1981        |
+| Friday, the 20th of February, 1981    |
+| Sunday, the 22nd of February, 1981    |
+| Thursday, the 2nd of April, 1981      |
+| Monday, the 28th of September, 1981   |
+| Friday, the 1st of May, 1981          |
+| Tuesday, the 9th of June, 1981        |
+| Thursday, the 9th of December, 1982   |
+| Tuesday, the 17th of November, 1981   |
+| Tuesday, the 9th of August, 1983      |
+| Tuesday, the 8th of September, 1981   |
+| Wednesday, the 12th of January, 1983  |
+| Tuesday, the 9th of August, 1983      |
+| Tuesday, the 9th of August, 1983      |
+| Thursday, the 3rd of December, 1981   |
+| Thursday, the 3rd of December, 1981   |
+| Wednesday, the 24th of March, 1982    |
+| Thursday, the 14th of February, 1980  |
+| Saturday, the 23rd of January, 1982   |
+| Thursday, the 14th of February, 1980  |
+| Sunday, the 24th of January, 1982     |
+| Sunday, the 19th of July, 1981        |
+| Sunday, the 19th of July, 1981        |
+| Sunday, the 19th of July, 1981        |
++---------------------------------------+
+30 rows in set (0.01 sec)
+
+
+6.	Create a query to display the name and salary for all Employees. Format the salary to be 15 characters long by adding ‘$’.
+SELECT ENAME, LPAD(CONCAT('$', SAL), 15, ' ') AS Formatted_Salary FROM EMP;
++----------+------------------+
+| ENAME    | Formatted_Salary |
++----------+------------------+
+| GITA     |           $1750  |
+| VRUSHALI |           $1750  |
+| SHARMIN  |           $1750  |
+| BANDISH  |           $1750  |
+| SMITH    |            $800  |
+| AARAV    |           $3350  |
+| THOMAS   |           $1750  |
+| ALLEN    |           $1600  |
+| WARD     |           $1250  |
+| JONES    |           $2975  |
+| MARTIN   |           $1250  |
+| BLAKE    |           $2850  |
+| CLARK    |           $2450  |
+| SCOTT    |           $3000  |
+| KING     |           $5000  |
+| FRED     |           $5000  |
+| TURNER   |           $1500  |
+| ADAMS    |           $1100  |
+| Ruhan    |           $2000  |
+| Neel     |           $1000  |
+| JAMES    |            $950  |
+| FORD     |           $3000  |
+| HOFFMAN  |           $4150  |
+| GRASS    |           $2575  |
+| MILLER   |           $1300  |
+| AARUSH   |           $1350  |
+| ALEX     |           $1250  |
+| NATASHA  |           $1750  |
+| SANGITA  |           $1750  |
+| SUPRIYA  |           $1750  |
++----------+------------------+
+30 rows in set (0.00 sec)
+
+
+7.	Display the Name, Hiredate and day of the week on which the employees started. Order the results by the Day of the week starting with Monday.
+SELECT ENAME, HIREDATE, DAYNAME(HIREDATE) AS Day_Started FROM EMP ORDER BY FIELD(DAYNAME(HIREDATE),'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday');
++----------+------------+-------------+
+| ENAME    | HIREDATE   | Day_Started |
++----------+------------+-------------+
+| MARTIN   | 1981-09-28 | Monday      |
+| CLARK    | 1981-06-09 | Tuesday     |
+| KING     | 1981-11-17 | Tuesday     |
+| FRED     | 1983-08-09 | Tuesday     |
+| TURNER   | 1981-09-08 | Tuesday     |
+| Ruhan    | 1983-08-09 | Tuesday     |
+| Neel     | 1983-08-09 | Tuesday     |
+| SMITH    | 1980-12-17 | Wednesday   |
+| ADAMS    | 1983-01-12 | Wednesday   |
+| HOFFMAN  | 1982-03-24 | Wednesday   |
+| AARAV    | 1981-12-31 | Thursday    |
+| JONES    | 1981-04-02 | Thursday    |
+| SCOTT    | 1982-12-09 | Thursday    |
+| JAMES    | 1981-12-03 | Thursday    |
+| FORD     | 1981-12-03 | Thursday    |
+| GRASS    | 1980-02-14 | Thursday    |
+| AARUSH   | 1980-02-14 | Thursday    |
+| ALLEN    | 1981-02-20 | Friday      |
+| BLAKE    | 1981-05-01 | Friday      |
+| MILLER   | 1982-01-23 | Saturday    |
+| GITA     | 1981-07-19 | Sunday      |
+| VRUSHALI | 1981-07-19 | Sunday      |
+| SHARMIN  | 1981-07-19 | Sunday      |
+| BANDISH  | 1981-07-19 | Sunday      |
+| THOMAS   | 1981-07-19 | Sunday      |
+| WARD     | 1981-02-22 | Sunday      |
+| ALEX     | 1982-01-24 | Sunday      |
+| NATASHA  | 1981-07-19 | Sunday      |
+| SANGITA  | 1981-07-19 | Sunday      |
+| SUPRIYA  | 1981-07-19 | Sunday      |
++----------+------------+-------------+
+30 rows in set (0.00 sec)
+
+
+8.	Display details of orders received in the year 1986.
+SELECT * FROM ORDERS WHERE YEAR(ODATE) = 1986;
+Empty set (0.00 sec)
+
+
+9.	Write a query to find out the DAY (for example, SUNDAY) of the current date.
+SELECT DAYNAME(CURDATE()) AS Current_Day;
++-------------+
+| Current_Day |
++-------------+
+| Friday      |
++-------------+
+1 row in set (0.00 sec)
+
+10.	Display the name and the date of joining of the employees who belong to department number 10. The date of joining should be formatted. For eg. if it is ‘10-JUN-97’ it should be displayed as Fifteenth JUNE, 1997. The name of the employee should be in upper case.
+
+mysql> select upper(ename) as employee_name, date_format(hiredate, '%D %M, %Y') as formatted_hiredate from emp where deptno = 10;
++---------------+---------------------+
+| employee_name | formatted_hiredate  |
++---------------+---------------------+
+| AARAV         | 31st December, 1981 |
+| THOMAS        | 19th July, 1981     |
+| CLARK         | 9th June, 1981      |
+| KING          | 17th November, 1981 |
+| MILLER        | 23rd January, 1982  |
++---------------+---------------------+
+5 rows in set (0.00 sec)
+11.	Consider the Ord table. Find the difference between the Order Date and Ship Date in months as well as days. Label the columns appropriately.
+mysql> select datediff(shipdate, orderdate) as days_difference, timestampdiff(month, orderdate, shipdate) as months_difference from ord;
++-----------------+-------------------+
+| days_difference | months_difference |
++-----------------+-------------------+
+|              29 |                 0 |
+|              15 |                 0 |
+|               0 |                 0 |
+|             -16 |                 0 |
+|              16 |                 0 |
+|               0 |                 0 |
+|               0 |                 0 |
+|              14 |                 0 |
+|               1 |                 0 |
+|               0 |                 0 |
+|               5 |                 0 |
+|               0 |                 0 |
+|               4 |                 0 |
+|               5 |                 0 |
+|               7 |                 0 |
+|              26 |                 0 |
+|              19 |                 0 |
+|             -18 |                 0 |
+|               0 |                 0 |
+|             -14 |                 0 |
+|               1 |                 0 |
+|               0 |                 0 |
+|               1 |                 0 |
+|               1 |                 0 |
+|               1 |                 0 |
+|               1 |                 0 |
+|               2 |                 0 |
+|               1 |                 0 |
+|               0 |                 0 |
+|               1 |                 0 |
+|               2 |                 0 |
+|               1 |                 0 |
+|               0 |                 0 |
++-----------------+-------------------+
+33 rows in set (0.00 sec)
+
+12.	List employee details who have joined in December.
+ysql> select * from emp where month(hiredate) = 12;
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME | GENDER | JOB     | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7369 | SMITH | M      | CLERK   | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7415 | AARAV | M      | CLERK   | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT | M      | ANALYST | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7900 | JAMES | M      | CLERK   | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD  | M      | ANALYST | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+13.	Display day on which KING joined.
+mysql> select dayname(hiredate) as king_joined_day from emp where ename = 'king';
++-----------------+
+| king_joined_day |
++-----------------+
+| Tuesday         |
++-----------------+
+1 row in set (0.00 sec)
+14.	Display month on which MARTIN joined.
+mysql> select monthname(hiredate) as martin_joined_month from emp where ename = 'martin';
++---------------------+
+| martin_joined_month |
++---------------------+
+| September           |
++---------------------+
+1 row in set (0.00 sec)
+15.	Find number of days elapsed between today’s date and hiredate of ‘ADAMS’.
+mysql> select datediff(curdate(), hiredate) as days_elapsed from emp where ename = 'adams';
++--------------+
+| days_elapsed |
++--------------+
+|        15661 |
++--------------+
+1 row in set (0.00 sec)
+16.	Print the date, 15 days alter today’s date.
+mysql> select date_add(curdate(), interval 15 day) as date_after_15_days;
++--------------------+
+| date_after_15_days |
++--------------------+
+| 2025-12-13         |
++--------------------+
+1 row in set (0.00 sec)
+17.	List all employee hired in the month of December.
+
+mysql> select * from emp where month(hiredate) = 12;
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME | GENDER | JOB     | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7369 | SMITH | M      | CLERK   | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7415 | AARAV | M      | CLERK   | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT | M      | ANALYST | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7900 | JAMES | M      | CLERK   | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD  | M      | ANALYST | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
++-------+-------+--------+---------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+5 rows in set (0.00 sec)
+18.	List all employee hired after 1980.
+mysql> select * from emp where year(hiredate) > 1980;
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7415 | AARAV    | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7788 | SCOTT    | M      | ANALYST             | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7839 | KING     | M      | PRESIDENT           | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING         | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE   | a12recmpm  | NULL       |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD     | M      | ANALYST             | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL     | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+27 rows in set (0.00 sec)
+
+19.	Display names and jobs of employee in the format SMITH-CLERK.
+mysql> select concat(ename,'-',job) as name_job from emp;
++------------------------------+
+| name_job                     |
++------------------------------+
+| GITA-Compliance officers     |
+| VRUSHALI-Compliance officers |
+| SHARMIN-Public Relation      |
+| BANDISH-Public Relation      |
+| SMITH-CLERK                  |
+| AARAV-CLERK                  |
+| THOMAS-CLERK                 |
+| ALLEN-SALESMAN               |
+| WARD-SALESMAN                |
+| JONES-MANAGER                |
+| MARTIN-SALESMAN              |
+| BLAKE-MANAGER                |
+| CLARK-MANAGER                |
+| SCOTT-ANALYST                |
+| KING-PRESIDENT               |
+| FRED-vice PRESIDENT          |
+| TURNER-SALESMAN              |
+| ADAMS-CLERK                  |
+| Ruhan-Network                |
+| Neel-vice PRESIDENT          |
+| JAMES-CLERK                  |
+| FORD-ANALYST                 |
+| HOFFMAN-MANAGER              |
+| GRASS-SALESMAN               |
+| MILLER-CLERK                 |
+| AARUSH-SALESMAN              |
+| ALEX-MANAGER                 |
+| NATASHA-CLERK                |
+| SANGITA-Compliance officers  |
+| SUPRIYA-ANALYST              |
++------------------------------+
+30 rows in set (0.00 sec)
+20.	Show the length of names in EMP table. Eliminate duplicate length. Do not show the names.
+mysql> select distinct char_length(ename) as name_length from emp;
++-------------+
+| name_length |
++-------------+
+|           4 |
+|           8 |
+|           7 |
+|           5 |
+|           6 |
++-------------+
+5 rows in set (0.00 sec)
+21.	List the names and hiredate of EMP in dept 20, display hiredate formatted as 12/03/1984.
+mysql> select ename, date_format(hiredate,'%d/%m/%Y') as formatted_hiredate from emp where deptno = 20;
++---------+--------------------+
+| ename   | formatted_hiredate |
++---------+--------------------+
+| SHARMIN | 19/07/1981         |
+| BANDISH | 19/07/1981         |
+| SMITH   | 17/12/1980         |
+| JONES   | 02/04/1981         |
+| SCOTT   | 09/12/1982         |
+| FRED    | 09/08/1983         |
+| ADAMS   | 12/01/1983         |
+| FORD    | 03/12/1981         |
++---------+--------------------+
+8 rows in set (0.00 sec)
+22.	Find the day of week on which SMITH joined.
+mysql> select dayname(hiredate) as smith_joined_day from emp where ename = 'smith';
++------------------+
+| smith_joined_day |
++------------------+
+| Wednesday        |
++------------------+
+1 row in set (0.00 sec)
+23.	Retrieve the ANALYST record with hiredate formatted as ‘The 3rd of Oct. 1984’.
+mysql> select ename, job, date_format(hiredate,'the %D of %b. %Y') as formatted_hiredate from emp where job = 'analyst';
++---------+---------+-----------------------+
+| ename   | job     | formatted_hiredate    |
++---------+---------+-----------------------+
+| SCOTT   | ANALYST | the 9th of Dec. 1982  |
+| FORD    | ANALYST | the 3rd of Dec. 1981  |
+| SUPRIYA | ANALYST | the 19th of Jul. 1981 |
++---------+---------+-----------------------+
+3 rows in set (0.00 sec)
+24.	Calculate the total compensation expensive for each dept in 1 year. Assume that employees, who don't earn commission, receive non-monetary benefits than are worth Rs.1000 a month.
+mysql> select deptno, sum(sal*12 + ifnull(comm,0)*12 + if(comm is null, 1000*12,0)) as total_compensation from emp group by deptno;
++--------+--------------------+
+| deptno | total_compensation |
++--------+--------------------+
+|     10 |             229800 |
+|     20 |             328500 |
+|     30 |             423900 |
+|     50 |              99000 |
+|     60 |              60000 |
++--------+--------------------+
+5 rows in set (0.00 sec)
+25.	Display the Names of the Managers as follows-
+a.	If the employee code is 7788 the Manager is CLARK
+b.	If the employee code is 7698 the Manager is BLAKE
+c.	If the employee code is 7566 the Manager is JONES
+d.	For all other Employees the Manager is KING
+
+
+mysql> select ename, case when empno=7788 then 'CLARK' when empno=7698 then 'BLAKE' when empno=7566 then 'JONES' else 'KING' end as manager_name from emp;
++----------+--------------+
+| ename    | manager_name |
++----------+--------------+
+| GITA     | KING         |
+| VRUSHALI | KING         |
+| SHARMIN  | KING         |
+| BANDISH  | KING         |
+| SMITH    | KING         |
+| AARAV    | KING         |
+| THOMAS   | KING         |
+| ALLEN    | KING         |
+| WARD     | KING         |
+| JONES    | JONES        |
+| MARTIN   | KING         |
+| BLAKE    | BLAKE        |
+| CLARK    | KING         |
+| SCOTT    | CLARK        |
+| KING     | KING         |
+| FRED     | KING         |
+| TURNER   | KING         |
+| ADAMS    | KING         |
+| Ruhan    | KING         |
+| Neel     | KING         |
+| JAMES    | KING         |
+| FORD     | KING         |
+| HOFFMAN  | KING         |
+| GRASS    | KING         |
+| MILLER   | KING         |
+| AARUSH   | KING         |
+| ALEX     | KING         |
+| NATASHA  | KING         |
+| SANGITA  | KING         |
+| SUPRIYA  | KING         |
++----------+--------------+
+30 rows in set (0.00 sec)
+
